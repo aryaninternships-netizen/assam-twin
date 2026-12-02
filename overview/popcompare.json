@@ -1,0 +1,1192 @@
+{
+ "meta": {
+  "sources": {
+   "des2025": "Statistical Handbook Assam 2025, Table 1.01 District-wise Projected Population (Directorate of Economics & Statistics, Assam). Every district grows by the same factor from Census 2011 (x1.1659 to 2025): Census 2011 shares applied to the state projection (Technical Group, MoHFW / National Commission on Population).",
+   "wp2020": "WorldPop 2020 constrained 100 m (ind_ppp_2020_constrained), summed over geoBoundaries ADM2 polygons",
+   "wp2025": "WorldPop Global2 R2025A v1 constrained 100 m, 2025 (alpha release)",
+   "river": "river district = water share of the 10 m material map >= 8 % (Brahmaputra / Barak and their chars)",
+   "boundaries": "geoBoundaries ADM2 (2021) + OSM outlines for Bajali and Tamulpur (35 districts); Sribhumi = Karimganj"
+  },
+  "totals": {
+   "census2011": 31205576,
+   "des2025": 36383461,
+   "wp2020": 35829943,
+   "wp2025": 37359095
+  },
+  "summary": {
+   "river_groups": 11,
+   "nonriver_groups": 16,
+   "river_mean_abs_gap_pct": 4.4,
+   "nonriver_mean_abs_gap_pct": 4.8,
+   "river_mean_gap_pct": -0.3,
+   "nonriver_mean_gap_pct": 0.1,
+   "corr_water_vs_gap": 0.08,
+   "y2025": {
+    "river_mean_abs_gap_pct": 13.9,
+    "nonriver_mean_abs_gap_pct": 18.8,
+    "corr_water_vs_gap": -0.1
+   }
+  },
+  "groups_note": "parent groups merge districts carved after 2011, whose boundaries differ between geoBoundaries and the government split"
+ },
+ "rows": [
+  {
+   "name": "Bajali",
+   "slug": "bajali",
+   "des_parts": [
+    "Bajali"
+   ],
+   "census2011": 253816,
+   "des2025": 295931,
+   "wp2020": 269358,
+   "wp2025": 389433,
+   "water_share": 0.8,
+   "gap_wp2020_vs_des2025_pct": -9.0,
+   "gap_wp2020_vs_census2011_pct": 6.1,
+   "gap_wp2025_vs_des2025_pct": 31.6,
+   "river": false,
+   "share_des": 0.008133668207101024,
+   "share_wp2020": 0.0075176787191651405,
+   "share_gap_wp2020_pct": -7.6,
+   "share_wp2025": 0.010424048012940357,
+   "share_gap_wp2025_pct": 28.2,
+   "group": "Barpeta"
+  },
+  {
+   "name": "Baksa",
+   "slug": "baksa",
+   "des_parts": [
+    "Baksa"
+   ],
+   "census2011": 624173,
+   "des2025": 727741,
+   "wp2020": 496202,
+   "wp2025": 741745,
+   "water_share": 2.0,
+   "gap_wp2020_vs_des2025_pct": -31.8,
+   "gap_wp2020_vs_census2011_pct": -20.5,
+   "gap_wp2025_vs_des2025_pct": 1.9,
+   "river": false,
+   "share_des": 0.020001972874433248,
+   "share_wp2020": 0.013848807964891264,
+   "share_gap_wp2020_pct": -30.8,
+   "share_wp2025": 0.019854469172767703,
+   "share_gap_wp2025_pct": -0.7,
+   "group": "Baksa"
+  },
+  {
+   "name": "Barpeta",
+   "slug": "barpeta",
+   "des_parts": [
+    "Barpeta"
+   ],
+   "census2011": 1439806,
+   "des2025": 1678710,
+   "wp2020": 1800047,
+   "wp2025": 1431301,
+   "water_share": 24.8,
+   "gap_wp2020_vs_des2025_pct": 7.2,
+   "gap_wp2020_vs_census2011_pct": 25.0,
+   "gap_wp2025_vs_des2025_pct": -14.7,
+   "river": true,
+   "share_des": 0.04613937085314671,
+   "share_wp2020": 0.050238623042185696,
+   "share_gap_wp2020_pct": 8.9,
+   "share_wp2025": 0.03831198266446229,
+   "share_gap_wp2025_pct": -17.0,
+   "group": "Barpeta"
+  },
+  {
+   "name": "Biswanath",
+   "slug": "biswanath",
+   "des_parts": [
+    "Biswanath"
+   ],
+   "census2011": 390450,
+   "des2025": 455237,
+   "wp2020": 598545,
+   "wp2025": 824885,
+   "water_share": 12.6,
+   "gap_wp2020_vs_des2025_pct": 31.5,
+   "gap_wp2020_vs_census2011_pct": 53.3,
+   "gap_wp2025_vs_des2025_pct": 81.2,
+   "river": true,
+   "share_des": 0.012512196132193142,
+   "share_wp2020": 0.016705161936763337,
+   "share_gap_wp2020_pct": 33.5,
+   "share_wp2025": 0.02207989781337048,
+   "share_gap_wp2025_pct": 76.5,
+   "group": "Sonitpur"
+  },
+  {
+   "name": "Bongaigaon",
+   "slug": "bongaigaon",
+   "des_parts": [
+    "Bongaigaon"
+   ],
+   "census2011": 738804,
+   "des2025": 861392,
+   "wp2020": 840514,
+   "wp2025": 749097,
+   "water_share": 9.0,
+   "gap_wp2020_vs_des2025_pct": -2.4,
+   "gap_wp2020_vs_census2011_pct": 13.8,
+   "gap_wp2025_vs_des2025_pct": -13.0,
+   "river": true,
+   "share_des": 0.023675372719489222,
+   "share_wp2020": 0.023458424145413794,
+   "share_gap_wp2020_pct": -0.9,
+   "share_wp2025": 0.0200512619483957,
+   "share_gap_wp2025_pct": -15.3,
+   "group": "Bongaigaon"
+  },
+  {
+   "name": "Cachar",
+   "slug": "cachar",
+   "des_parts": [
+    "Cachar"
+   ],
+   "census2011": 1736617,
+   "des2025": 2024771,
+   "wp2020": 2120069,
+   "wp2025": 1485556,
+   "water_share": 2.3,
+   "gap_wp2020_vs_des2025_pct": 4.7,
+   "gap_wp2020_vs_census2011_pct": 22.1,
+   "gap_wp2025_vs_des2025_pct": -26.6,
+   "river": false,
+   "share_des": 0.05565086290169041,
+   "share_wp2020": 0.059170314616464784,
+   "share_gap_wp2020_pct": 6.3,
+   "share_wp2025": 0.03976423947100432,
+   "share_gap_wp2025_pct": -28.5,
+   "group": "Cachar"
+  },
+  {
+   "name": "Charaideo",
+   "slug": "charaideo",
+   "des_parts": [
+    "Charaideo"
+   ],
+   "census2011": 486227,
+   "des2025": 566906,
+   "wp2020": 495110,
+   "wp2025": 624648,
+   "water_share": 0.7,
+   "gap_wp2020_vs_des2025_pct": -12.7,
+   "gap_wp2020_vs_census2011_pct": 1.8,
+   "gap_wp2025_vs_des2025_pct": 10.2,
+   "river": false,
+   "share_des": 0.015581420360201576,
+   "share_wp2020": 0.013818330662708562,
+   "share_gap_wp2020_pct": -11.3,
+   "share_wp2025": 0.016720105238095303,
+   "share_gap_wp2025_pct": 7.3,
+   "group": "Sivasagar"
+  },
+  {
+   "name": "Chirang",
+   "slug": "chirang",
+   "des_parts": [
+    "Chirang"
+   ],
+   "census2011": 482162,
+   "des2025": 562166,
+   "wp2020": 504261,
+   "wp2025": 638373,
+   "water_share": 1.8,
+   "gap_wp2020_vs_des2025_pct": -10.3,
+   "gap_wp2020_vs_census2011_pct": 4.6,
+   "gap_wp2025_vs_des2025_pct": 13.6,
+   "river": false,
+   "share_des": 0.015451141385367378,
+   "share_wp2020": 0.014073731571384304,
+   "share_gap_wp2020_pct": -8.9,
+   "share_wp2025": 0.01708748565777624,
+   "share_gap_wp2025_pct": 10.6,
+   "group": "Chirang"
+  },
+  {
+   "name": "Darrang",
+   "slug": "darrang",
+   "des_parts": [
+    "Darrang"
+   ],
+   "census2011": 928500,
+   "des2025": 1082564,
+   "wp2020": 1137082,
+   "wp2025": 1143869,
+   "water_share": 27.7,
+   "gap_wp2020_vs_des2025_pct": 5.0,
+   "gap_wp2020_vs_census2011_pct": 22.5,
+   "gap_wp2025_vs_des2025_pct": 5.7,
+   "river": true,
+   "share_des": 0.029754288631309703,
+   "share_wp2020": 0.03173552355358199,
+   "share_gap_wp2020_pct": 6.7,
+   "share_wp2025": 0.03061822027541085,
+   "share_gap_wp2025_pct": 2.9,
+   "group": "Darrang"
+  },
+  {
+   "name": "Dhemaji",
+   "slug": "dhemaji",
+   "des_parts": [
+    "Dhemaji"
+   ],
+   "census2011": 686133,
+   "des2025": 799982,
+   "wp2020": 732768,
+   "wp2025": 995111,
+   "water_share": 12.8,
+   "gap_wp2020_vs_des2025_pct": -8.4,
+   "gap_wp2020_vs_census2011_pct": 6.8,
+   "gap_wp2025_vs_des2025_pct": 24.4,
+   "river": true,
+   "share_des": 0.021987517899960094,
+   "share_wp2020": 0.020451274510819066,
+   "share_gap_wp2020_pct": -7.0,
+   "share_wp2025": 0.026636378638187033,
+   "share_gap_wp2025_pct": 21.1,
+   "group": "Dhemaji"
+  },
+  {
+   "name": "Dhubri",
+   "slug": "dhubri",
+   "des_parts": [
+    "Dhubri"
+   ],
+   "census2011": 1560589,
+   "des2025": 1819535,
+   "wp2020": 1575534,
+   "wp2025": 1099127,
+   "water_share": 11.0,
+   "gap_wp2020_vs_des2025_pct": -13.4,
+   "gap_wp2020_vs_census2011_pct": 1.0,
+   "gap_wp2025_vs_des2025_pct": -39.6,
+   "river": true,
+   "share_des": 0.0500099482014644,
+   "share_wp2020": 0.04397255111458034,
+   "share_gap_wp2020_pct": -12.1,
+   "share_wp2025": 0.02942060025811653,
+   "share_gap_wp2025_pct": -41.2,
+   "group": "Dhubri"
+  },
+  {
+   "name": "Dibrugarh",
+   "slug": "dibrugarh",
+   "des_parts": [
+    "Dibrugarh"
+   ],
+   "census2011": 1326335,
+   "des2025": 1546411,
+   "wp2020": 1544568,
+   "wp2025": 1804941,
+   "water_share": 18.6,
+   "gap_wp2020_vs_des2025_pct": -0.1,
+   "gap_wp2020_vs_census2011_pct": 16.5,
+   "gap_wp2025_vs_des2025_pct": 16.7,
+   "river": true,
+   "share_des": 0.04250313074943585,
+   "share_wp2020": 0.04310830190268514,
+   "share_gap_wp2020_pct": 1.4,
+   "share_wp2025": 0.04831329559776542,
+   "share_gap_wp2025_pct": 13.7,
+   "group": "Dibrugarh"
+  },
+  {
+   "name": "Dima Hasao",
+   "slug": "dima-hasao",
+   "des_parts": [
+    "Dima Hasao"
+   ],
+   "census2011": 214102,
+   "des2025": 249628,
+   "wp2020": 280622,
+   "wp2025": 281538,
+   "water_share": 1.0,
+   "gap_wp2020_vs_des2025_pct": 12.4,
+   "gap_wp2020_vs_census2011_pct": 31.1,
+   "gap_wp2025_vs_des2025_pct": 12.8,
+   "river": false,
+   "share_des": 0.006861029521078272,
+   "share_wp2020": 0.007832052649372062,
+   "share_gap_wp2020_pct": 14.2,
+   "share_wp2025": 0.007535996254727262,
+   "share_gap_wp2025_pct": 9.8,
+   "group": "Dima Hasao"
+  },
+  {
+   "name": "Goalpara",
+   "slug": "goalpara",
+   "des_parts": [
+    "Goalpara"
+   ],
+   "census2011": 1008183,
+   "des2025": 1175469,
+   "wp2020": 1052009,
+   "wp2025": 1199464,
+   "water_share": 14.2,
+   "gap_wp2020_vs_des2025_pct": -10.5,
+   "gap_wp2020_vs_census2011_pct": 4.3,
+   "gap_wp2025_vs_des2025_pct": 2.0,
+   "river": true,
+   "share_des": 0.03230778402307576,
+   "share_wp2020": 0.029361168673921696,
+   "share_gap_wp2020_pct": -9.1,
+   "share_wp2025": 0.03210634518850095,
+   "share_gap_wp2025_pct": -0.6,
+   "group": "Goalpara"
+  },
+  {
+   "name": "Golaghat",
+   "slug": "golaghat",
+   "des_parts": [
+    "Golaghat"
+   ],
+   "census2011": 1066888,
+   "des2025": 1243915,
+   "wp2020": 1210130,
+   "wp2025": 1962315,
+   "water_share": 4.8,
+   "gap_wp2020_vs_des2025_pct": -2.7,
+   "gap_wp2020_vs_census2011_pct": 13.4,
+   "gap_wp2025_vs_des2025_pct": 57.8,
+   "river": false,
+   "share_des": 0.03418902341368788,
+   "share_wp2020": 0.033774265284206566,
+   "share_gap_wp2020_pct": -1.2,
+   "share_wp2025": 0.05252576380664467,
+   "share_gap_wp2025_pct": 53.6,
+   "group": "Golaghat"
+  },
+  {
+   "name": "Hailakandi",
+   "slug": "hailakandi",
+   "des_parts": [
+    "Hailakandi"
+   ],
+   "census2011": 659296,
+   "des2025": 768692,
+   "wp2020": 747781,
+   "wp2025": 524653,
+   "water_share": 1.7,
+   "gap_wp2020_vs_des2025_pct": -2.7,
+   "gap_wp2020_vs_census2011_pct": 13.4,
+   "gap_wp2025_vs_des2025_pct": -31.7,
+   "river": false,
+   "share_des": 0.021127511755959665,
+   "share_wp2020": 0.020870281596596457,
+   "share_gap_wp2020_pct": -1.2,
+   "share_wp2025": 0.01404351470505375,
+   "share_gap_wp2025_pct": -33.5,
+   "group": "Hailakandi"
+  },
+  {
+   "name": "Hojai",
+   "slug": "hojai",
+   "des_parts": [
+    "Hojai"
+   ],
+   "census2011": 1048970,
+   "des2025": 1223024,
+   "wp2020": 1263583,
+   "wp2025": 980847,
+   "water_share": 0.6,
+   "gap_wp2020_vs_des2025_pct": 3.3,
+   "gap_wp2020_vs_census2011_pct": 20.5,
+   "gap_wp2025_vs_des2025_pct": -19.8,
+   "river": false,
+   "share_des": 0.033614833948864845,
+   "share_wp2020": 0.03526611806220289,
+   "share_gap_wp2020_pct": 4.9,
+   "share_wp2025": 0.026254570674155785,
+   "share_gap_wp2025_pct": -21.9,
+   "group": "Nagaon"
+  },
+  {
+   "name": "Jorhat",
+   "slug": "jorhat",
+   "des_parts": [
+    "Jorhat"
+   ],
+   "census2011": 924952,
+   "des2025": 1078428,
+   "wp2020": 914179,
+   "wp2025": 1218774,
+   "water_share": 2.1,
+   "gap_wp2020_vs_des2025_pct": -15.2,
+   "gap_wp2020_vs_census2011_pct": -1.2,
+   "gap_wp2025_vs_des2025_pct": 13.0,
+   "river": false,
+   "share_des": 0.02964061060601134,
+   "share_wp2020": 0.025514386109963948,
+   "share_gap_wp2020_pct": -13.9,
+   "share_wp2025": 0.03262322066420506,
+   "share_gap_wp2025_pct": 10.1,
+   "group": "Jorhat"
+  },
+  {
+   "name": "Kamrup",
+   "slug": "kamrup",
+   "des_parts": [
+    "Kamrup"
+   ],
+   "census2011": 1517542,
+   "des2025": 1769345,
+   "wp2020": 1625540,
+   "wp2025": 2110630,
+   "water_share": 7.3,
+   "gap_wp2020_vs_des2025_pct": -8.1,
+   "gap_wp2020_vs_census2011_pct": 7.1,
+   "gap_wp2025_vs_des2025_pct": 19.3,
+   "river": false,
+   "share_des": 0.04863047525907445,
+   "share_wp2020": 0.04536819944145599,
+   "share_gap_wp2020_pct": -6.7,
+   "share_wp2025": 0.05649574755491266,
+   "share_gap_wp2025_pct": 16.2,
+   "group": "Kamrup"
+  },
+  {
+   "name": "Kamrup Metropolitan",
+   "slug": "kamrup-metropolitan",
+   "des_parts": [
+    "Kamrup Metro"
+   ],
+   "census2011": 1253938,
+   "des2025": 1462002,
+   "wp2020": 1457646,
+   "wp2025": 1508682,
+   "water_share": 1.8,
+   "gap_wp2020_vs_des2025_pct": -0.3,
+   "gap_wp2020_vs_census2011_pct": 16.2,
+   "gap_wp2025_vs_des2025_pct": 3.2,
+   "river": false,
+   "share_des": 0.04018314805180299,
+   "share_wp2020": 0.04068234214048289,
+   "share_gap_wp2020_pct": 1.2,
+   "share_wp2025": 0.040383258748639385,
+   "share_gap_wp2025_pct": 0.5,
+   "group": "Kamrup Metropolitan"
+  },
+  {
+   "name": "Karbi Anglong East",
+   "slug": "karbi-anglong-east",
+   "des_parts": [
+    "Karbi Anglong"
+   ],
+   "census2011": 643140,
+   "des2025": 749855,
+   "wp2020": 760331,
+   "wp2025": 1017923,
+   "water_share": 0.2,
+   "gap_wp2020_vs_des2025_pct": 1.4,
+   "gap_wp2020_vs_census2011_pct": 18.2,
+   "gap_wp2025_vs_des2025_pct": 35.7,
+   "river": false,
+   "share_des": 0.020609776513564777,
+   "share_wp2020": 0.021220547294758463,
+   "share_gap_wp2020_pct": 3.0,
+   "share_wp2025": 0.02724699300130263,
+   "share_gap_wp2025_pct": 32.2,
+   "group": "Karbi Anglong East"
+  },
+  {
+   "name": "Karbi Anglong West",
+   "slug": "karbi-anglong-west",
+   "des_parts": [
+    "West K.Anglong"
+   ],
+   "census2011": 313173,
+   "des2025": 365137,
+   "wp2020": 362297,
+   "wp2025": 343421,
+   "water_share": 0.5,
+   "gap_wp2020_vs_des2025_pct": -0.8,
+   "gap_wp2020_vs_census2011_pct": 15.7,
+   "gap_wp2025_vs_des2025_pct": -5.9,
+   "river": false,
+   "share_des": 0.01003579620971188,
+   "share_wp2020": 0.010111570649163466,
+   "share_gap_wp2020_pct": 0.8,
+   "share_wp2025": 0.009192433596156438,
+   "share_gap_wp2025_pct": -8.4,
+   "group": "Karbi Anglong East"
+  },
+  {
+   "name": "Karimganj",
+   "slug": "karimganj",
+   "des_parts": [
+    "Sribhumi"
+   ],
+   "census2011": 1228686,
+   "des2025": 1432560,
+   "wp2020": 1410856,
+   "wp2025": 992165,
+   "water_share": 1.1,
+   "gap_wp2020_vs_des2025_pct": -1.5,
+   "gap_wp2020_vs_census2011_pct": 14.8,
+   "gap_wp2025_vs_des2025_pct": -30.7,
+   "river": false,
+   "share_des": 0.03937393421697842,
+   "share_wp2020": 0.03937645114311234,
+   "share_gap_wp2020_pct": 0.0,
+   "share_wp2025": 0.026557522338268632,
+   "share_gap_wp2025_pct": -32.6,
+   "group": "Karimganj"
+  },
+  {
+   "name": "Kokrajhar",
+   "slug": "kokrajhar",
+   "des_parts": [
+    "Kokrajhar"
+   ],
+   "census2011": 887142,
+   "des2025": 1034344,
+   "wp2020": 1048439,
+   "wp2025": 1149058,
+   "water_share": 1.3,
+   "gap_wp2020_vs_des2025_pct": 1.4,
+   "gap_wp2020_vs_census2011_pct": 18.2,
+   "gap_wp2025_vs_des2025_pct": 11.1,
+   "river": false,
+   "share_des": 0.028428961170021732,
+   "share_wp2020": 0.029261531339862864,
+   "share_gap_wp2020_pct": 2.9,
+   "share_wp2025": 0.03075711550293175,
+   "share_gap_wp2025_pct": 8.2,
+   "group": "Kokrajhar"
+  },
+  {
+   "name": "Lakhimpur",
+   "slug": "lakhimpur",
+   "des_parts": [
+    "Lakhimpur"
+   ],
+   "census2011": 1042137,
+   "des2025": 1215057,
+   "wp2020": 1129628,
+   "wp2025": 1399712,
+   "water_share": 8.1,
+   "gap_wp2020_vs_des2025_pct": -7.0,
+   "gap_wp2020_vs_census2011_pct": 8.4,
+   "gap_wp2025_vs_des2025_pct": 15.2,
+   "river": true,
+   "share_des": 0.0333958608280834,
+   "share_wp2020": 0.03152748526560592,
+   "share_gap_wp2020_pct": -5.6,
+   "share_wp2025": 0.037466432203456745,
+   "share_gap_wp2025_pct": 12.2,
+   "group": "Lakhimpur"
+  },
+  {
+   "name": "Majuli",
+   "slug": "majuli",
+   "des_parts": [
+    "Majuli"
+   ],
+   "census2011": 167304,
+   "des2025": 195064,
+   "wp2020": 340445,
+   "wp2025": 214489,
+   "water_share": 43.5,
+   "gap_wp2020_vs_des2025_pct": 74.5,
+   "gap_wp2020_vs_census2011_pct": 103.5,
+   "gap_wp2025_vs_des2025_pct": 10.0,
+   "river": true,
+   "share_des": 0.005361337119632462,
+   "share_wp2020": 0.00950168969010082,
+   "share_gap_wp2020_pct": 77.2,
+   "share_wp2025": 0.005741279332382115,
+   "share_gap_wp2025_pct": 7.1,
+   "group": "Jorhat"
+  },
+  {
+   "name": "Morigaon",
+   "slug": "morigaon",
+   "des_parts": [
+    "Morigaon"
+   ],
+   "census2011": 957423,
+   "des2025": 1116286,
+   "wp2020": 1183582,
+   "wp2025": 987119,
+   "water_share": 10.3,
+   "gap_wp2020_vs_des2025_pct": 6.0,
+   "gap_wp2020_vs_census2011_pct": 23.6,
+   "gap_wp2025_vs_des2025_pct": -11.6,
+   "river": true,
+   "share_des": 0.030681138333706077,
+   "share_wp2020": 0.033033320761911344,
+   "share_gap_wp2020_pct": 7.7,
+   "share_wp2025": 0.026422454826595772,
+   "share_gap_wp2025_pct": -13.9,
+   "group": "Morigaon"
+  },
+  {
+   "name": "Nagaon",
+   "slug": "nagaon",
+   "des_parts": [
+    "Nagaon"
+   ],
+   "census2011": 1774798,
+   "des2025": 2069287,
+   "wp2020": 2117897,
+   "wp2025": 2031591,
+   "water_share": 3.0,
+   "gap_wp2020_vs_des2025_pct": 2.3,
+   "gap_wp2020_vs_census2011_pct": 19.3,
+   "gap_wp2025_vs_des2025_pct": -1.8,
+   "river": false,
+   "share_des": 0.05687438586450036,
+   "share_wp2020": 0.05910969492750798,
+   "share_gap_wp2020_pct": 3.9,
+   "share_wp2025": 0.05438009138069324,
+   "share_gap_wp2025_pct": -4.4,
+   "group": "Nagaon"
+  },
+  {
+   "name": "Nalbari",
+   "slug": "nalbari",
+   "des_parts": [
+    "Nalbari"
+   ],
+   "census2011": 771639,
+   "des2025": 899676,
+   "wp2020": 954803,
+   "wp2025": 889155,
+   "water_share": 7.7,
+   "gap_wp2020_vs_des2025_pct": 6.1,
+   "gap_wp2020_vs_census2011_pct": 23.7,
+   "gap_wp2025_vs_des2025_pct": -1.2,
+   "river": false,
+   "share_des": 0.02472760906390956,
+   "share_wp2020": 0.02664818640654829,
+   "share_gap_wp2020_pct": 7.8,
+   "share_wp2025": 0.02380022856549389,
+   "share_gap_wp2025_pct": -3.8,
+   "group": "Nalbari"
+  },
+  {
+   "name": "Sivasagar",
+   "slug": "sivasagar",
+   "des_parts": [
+    "Sivasagar"
+   ],
+   "census2011": 664823,
+   "des2025": 775136,
+   "wp2020": 795172,
+   "wp2025": 1085534,
+   "water_share": 1.9,
+   "gap_wp2020_vs_des2025_pct": 2.6,
+   "gap_wp2020_vs_census2011_pct": 19.6,
+   "gap_wp2025_vs_des2025_pct": 40.0,
+   "river": false,
+   "share_des": 0.021304625197696284,
+   "share_wp2020": 0.022192946274014448,
+   "share_gap_wp2020_pct": 4.2,
+   "share_wp2025": 0.029056753114603016,
+   "share_gap_wp2025_pct": 36.4,
+   "group": "Sivasagar"
+  },
+  {
+   "name": "Sonitpur",
+   "slug": "sonitpur",
+   "des_parts": [
+    "Sonitpur"
+   ],
+   "census2011": 1533660,
+   "des2025": 1788137,
+   "wp2020": 1541497,
+   "wp2025": 1777272,
+   "water_share": 14.9,
+   "gap_wp2020_vs_des2025_pct": -13.8,
+   "gap_wp2020_vs_census2011_pct": 0.5,
+   "gap_wp2025_vs_des2025_pct": -0.6,
+   "river": true,
+   "share_des": 0.04914697367575888,
+   "share_wp2020": 0.043022591467700634,
+   "share_gap_wp2020_pct": -12.5,
+   "share_wp2025": 0.04757267273203487,
+   "share_gap_wp2025_pct": -3.2,
+   "group": "Sonitpur"
+  },
+  {
+   "name": "South Salmara-Mankachar",
+   "slug": "south-salmara-mankachar",
+   "des_parts": [
+    "South Salmara"
+   ],
+   "census2011": 388669,
+   "des2025": 453160,
+   "wp2020": 660909,
+   "wp2025": 300539,
+   "water_share": 35.3,
+   "gap_wp2020_vs_des2025_pct": 45.8,
+   "gap_wp2020_vs_census2011_pct": 70.0,
+   "gap_wp2025_vs_des2025_pct": -33.7,
+   "river": true,
+   "share_des": 0.01245510975440187,
+   "share_wp2020": 0.018445717315263382,
+   "share_gap_wp2020_pct": 48.1,
+   "share_wp2025": 0.008044600652130357,
+   "share_gap_wp2025_pct": -35.4,
+   "group": "Dhubri"
+  },
+  {
+   "name": "Tamulpur",
+   "slug": "tamulpur",
+   "des_parts": [
+    "Tamulpur"
+   ],
+   "census2011": 325902,
+   "des2025": 379978,
+   "wp2020": 510311,
+   "wp2025": 608951,
+   "water_share": 1.4,
+   "gap_wp2020_vs_des2025_pct": 34.3,
+   "gap_wp2020_vs_census2011_pct": 56.6,
+   "gap_wp2025_vs_des2025_pct": 60.3,
+   "river": false,
+   "share_des": 0.010443701329018699,
+   "share_wp2020": 0.014242584756554036,
+   "share_gap_wp2020_pct": 36.4,
+   "share_wp2025": 0.016299939813852558,
+   "share_gap_wp2025_pct": 56.1,
+   "group": "Baksa"
+  },
+  {
+   "name": "Tinsukia",
+   "slug": "tinsukia",
+   "des_parts": [
+    "Tinsukia"
+   ],
+   "census2011": 1327929,
+   "des2025": 1548270,
+   "wp2020": 1417277,
+   "wp2025": 1557387,
+   "water_share": 7.3,
+   "gap_wp2020_vs_des2025_pct": -8.5,
+   "gap_wp2020_vs_census2011_pct": 6.7,
+   "gap_wp2025_vs_des2025_pct": 0.6,
+   "river": false,
+   "share_des": 0.04255422539378538,
+   "share_wp2020": 0.03955565879633133,
+   "share_gap_wp2020_pct": -7.0,
+   "share_wp2025": 0.04168695735268748,
+   "share_gap_wp2025_pct": -2.0,
+   "group": "Tinsukia"
+  },
+  {
+   "name": "Udalguri",
+   "slug": "udalguri",
+   "des_parts": [
+    "Udalguri"
+   ],
+   "census2011": 831668,
+   "des2025": 969665,
+   "wp2020": 930951,
+   "wp2025": 1289790,
+   "water_share": 2.0,
+   "gap_wp2020_vs_des2025_pct": -4.0,
+   "gap_wp2020_vs_census2011_pct": 11.9,
+   "gap_wp2025_vs_des2025_pct": 33.0,
+   "river": false,
+   "share_des": 0.02665125783388227,
+   "share_wp2020": 0.025982486212718786,
+   "share_gap_wp2020_pct": -2.5,
+   "share_wp2025": 0.034524123242278756,
+   "share_gap_wp2025_pct": 29.5,
+   "group": "Udalguri"
+  }
+ ],
+ "groups": [
+  {
+   "group": "Goalpara",
+   "members": [
+    "Goalpara"
+   ],
+   "des2025": 1175469,
+   "wp2020": 1052009,
+   "wp2025": 1199464,
+   "water_share": 14.2,
+   "share_gap_wp2020_pct": -9.1,
+   "share_gap_wp2025_pct": -0.6,
+   "river": true,
+   "change_2020_2025_pct": 14.0
+  },
+  {
+   "group": "Chirang",
+   "members": [
+    "Chirang"
+   ],
+   "des2025": 562166,
+   "wp2020": 504261,
+   "wp2025": 638373,
+   "water_share": 1.8,
+   "share_gap_wp2020_pct": -8.9,
+   "share_gap_wp2025_pct": 10.6,
+   "river": false,
+   "change_2020_2025_pct": 26.6
+  },
+  {
+   "group": "Baksa",
+   "members": [
+    "Baksa",
+    "Tamulpur"
+   ],
+   "des2025": 1107719,
+   "wp2020": 1006513,
+   "wp2025": 1350696,
+   "water_share": 1.8,
+   "share_gap_wp2020_pct": -7.7,
+   "share_gap_wp2025_pct": 18.8,
+   "river": false,
+   "change_2020_2025_pct": 34.2
+  },
+  {
+   "group": "Dhemaji",
+   "members": [
+    "Dhemaji"
+   ],
+   "des2025": 799982,
+   "wp2020": 732768,
+   "wp2025": 995111,
+   "water_share": 12.8,
+   "share_gap_wp2020_pct": -7.0,
+   "share_gap_wp2025_pct": 21.1,
+   "river": true,
+   "change_2020_2025_pct": 35.8
+  },
+  {
+   "group": "Tinsukia",
+   "members": [
+    "Tinsukia"
+   ],
+   "des2025": 1548270,
+   "wp2020": 1417277,
+   "wp2025": 1557387,
+   "water_share": 7.3,
+   "share_gap_wp2020_pct": -7.0,
+   "share_gap_wp2025_pct": -2.0,
+   "river": false,
+   "change_2020_2025_pct": 9.9
+  },
+  {
+   "group": "Kamrup",
+   "members": [
+    "Kamrup"
+   ],
+   "des2025": 1769345,
+   "wp2020": 1625540,
+   "wp2025": 2110630,
+   "water_share": 7.3,
+   "share_gap_wp2020_pct": -6.7,
+   "share_gap_wp2025_pct": 16.2,
+   "river": false,
+   "change_2020_2025_pct": 29.8
+  },
+  {
+   "group": "Lakhimpur",
+   "members": [
+    "Lakhimpur"
+   ],
+   "des2025": 1215057,
+   "wp2020": 1129628,
+   "wp2025": 1399712,
+   "water_share": 8.1,
+   "share_gap_wp2020_pct": -5.6,
+   "share_gap_wp2025_pct": 12.2,
+   "river": true,
+   "change_2020_2025_pct": 23.9
+  },
+  {
+   "group": "Sonitpur",
+   "members": [
+    "Biswanath",
+    "Sonitpur"
+   ],
+   "des2025": 2243374,
+   "wp2020": 2140042,
+   "wp2025": 2602157,
+   "water_share": 14.4,
+   "share_gap_wp2020_pct": -3.1,
+   "share_gap_wp2025_pct": 13.0,
+   "river": true,
+   "change_2020_2025_pct": 21.6
+  },
+  {
+   "group": "Udalguri",
+   "members": [
+    "Udalguri"
+   ],
+   "des2025": 969665,
+   "wp2020": 930951,
+   "wp2025": 1289790,
+   "water_share": 2.0,
+   "share_gap_wp2020_pct": -2.5,
+   "share_gap_wp2025_pct": 29.5,
+   "river": false,
+   "change_2020_2025_pct": 38.5
+  },
+  {
+   "group": "Sivasagar",
+   "members": [
+    "Charaideo",
+    "Sivasagar"
+   ],
+   "des2025": 1342042,
+   "wp2020": 1290282,
+   "wp2025": 1710182,
+   "water_share": 1.4,
+   "share_gap_wp2020_pct": -2.4,
+   "share_gap_wp2025_pct": 24.1,
+   "river": false,
+   "change_2020_2025_pct": 32.5
+  },
+  {
+   "group": "Golaghat",
+   "members": [
+    "Golaghat"
+   ],
+   "des2025": 1243915,
+   "wp2020": 1210130,
+   "wp2025": 1962315,
+   "water_share": 4.8,
+   "share_gap_wp2020_pct": -1.2,
+   "share_gap_wp2025_pct": 53.6,
+   "river": false,
+   "change_2020_2025_pct": 62.2
+  },
+  {
+   "group": "Hailakandi",
+   "members": [
+    "Hailakandi"
+   ],
+   "des2025": 768692,
+   "wp2020": 747781,
+   "wp2025": 524653,
+   "water_share": 1.7,
+   "share_gap_wp2020_pct": -1.2,
+   "share_gap_wp2025_pct": -33.5,
+   "river": false,
+   "change_2020_2025_pct": -29.8
+  },
+  {
+   "group": "Bongaigaon",
+   "members": [
+    "Bongaigaon"
+   ],
+   "des2025": 861392,
+   "wp2020": 840514,
+   "wp2025": 749097,
+   "water_share": 9.0,
+   "share_gap_wp2020_pct": -0.9,
+   "share_gap_wp2025_pct": -15.3,
+   "river": true,
+   "change_2020_2025_pct": -10.9
+  },
+  {
+   "group": "Dhubri",
+   "members": [
+    "Dhubri",
+    "South Salmara-Mankachar"
+   ],
+   "des2025": 2272695,
+   "wp2020": 2236443,
+   "wp2025": 1399666,
+   "water_share": 15.8,
+   "share_gap_wp2020_pct": -0.1,
+   "share_gap_wp2025_pct": -40.0,
+   "river": true,
+   "change_2020_2025_pct": -37.4
+  },
+  {
+   "group": "Jorhat",
+   "members": [
+    "Jorhat",
+    "Majuli"
+   ],
+   "des2025": 1273492,
+   "wp2020": 1254624,
+   "wp2025": 1433263,
+   "water_share": 8.4,
+   "share_gap_wp2020_pct": 0.0,
+   "share_gap_wp2025_pct": 9.6,
+   "river": true,
+   "change_2020_2025_pct": 14.2
+  },
+  {
+   "group": "Karimganj",
+   "members": [
+    "Karimganj"
+   ],
+   "des2025": 1432560,
+   "wp2020": 1410856,
+   "wp2025": 992165,
+   "water_share": 1.1,
+   "share_gap_wp2020_pct": 0.0,
+   "share_gap_wp2025_pct": -32.6,
+   "river": false,
+   "change_2020_2025_pct": -29.7
+  },
+  {
+   "group": "Kamrup Metropolitan",
+   "members": [
+    "Kamrup Metropolitan"
+   ],
+   "des2025": 1462002,
+   "wp2020": 1457646,
+   "wp2025": 1508682,
+   "water_share": 1.8,
+   "share_gap_wp2020_pct": 1.2,
+   "share_gap_wp2025_pct": 0.5,
+   "river": false,
+   "change_2020_2025_pct": 3.5
+  },
+  {
+   "group": "Dibrugarh",
+   "members": [
+    "Dibrugarh"
+   ],
+   "des2025": 1546411,
+   "wp2020": 1544568,
+   "wp2025": 1804941,
+   "water_share": 18.6,
+   "share_gap_wp2020_pct": 1.4,
+   "share_gap_wp2025_pct": 13.7,
+   "river": true,
+   "change_2020_2025_pct": 16.9
+  },
+  {
+   "group": "Karbi Anglong East",
+   "members": [
+    "Karbi Anglong East",
+    "Karbi Anglong West"
+   ],
+   "des2025": 1114992,
+   "wp2020": 1122628,
+   "wp2025": 1361344,
+   "water_share": 0.3,
+   "share_gap_wp2020_pct": 2.2,
+   "share_gap_wp2025_pct": 18.9,
+   "river": false,
+   "change_2020_2025_pct": 21.3
+  },
+  {
+   "group": "Kokrajhar",
+   "members": [
+    "Kokrajhar"
+   ],
+   "des2025": 1034344,
+   "wp2020": 1048439,
+   "wp2025": 1149058,
+   "water_share": 1.3,
+   "share_gap_wp2020_pct": 2.9,
+   "share_gap_wp2025_pct": 8.2,
+   "river": false,
+   "change_2020_2025_pct": 9.6
+  },
+  {
+   "group": "Nagaon",
+   "members": [
+    "Hojai",
+    "Nagaon"
+   ],
+   "des2025": 3292311,
+   "wp2020": 3381480,
+   "wp2025": 3012438,
+   "water_share": 2.1,
+   "share_gap_wp2020_pct": 4.3,
+   "share_gap_wp2025_pct": -10.9,
+   "river": false,
+   "change_2020_2025_pct": -10.9
+  },
+  {
+   "group": "Cachar",
+   "members": [
+    "Cachar"
+   ],
+   "des2025": 2024771,
+   "wp2020": 2120069,
+   "wp2025": 1485556,
+   "water_share": 2.3,
+   "share_gap_wp2020_pct": 6.3,
+   "share_gap_wp2025_pct": -28.5,
+   "river": false,
+   "change_2020_2025_pct": -29.9
+  },
+  {
+   "group": "Barpeta",
+   "members": [
+    "Bajali",
+    "Barpeta"
+   ],
+   "des2025": 1974641,
+   "wp2020": 2069405,
+   "wp2025": 1820734,
+   "water_share": 21.2,
+   "share_gap_wp2020_pct": 6.4,
+   "share_gap_wp2025_pct": -10.2,
+   "river": true,
+   "change_2020_2025_pct": -12.0
+  },
+  {
+   "group": "Darrang",
+   "members": [
+    "Darrang"
+   ],
+   "des2025": 1082564,
+   "wp2020": 1137082,
+   "wp2025": 1143869,
+   "water_share": 27.7,
+   "share_gap_wp2020_pct": 6.7,
+   "share_gap_wp2025_pct": 2.9,
+   "river": true,
+   "change_2020_2025_pct": 0.6
+  },
+  {
+   "group": "Morigaon",
+   "members": [
+    "Morigaon"
+   ],
+   "des2025": 1116286,
+   "wp2020": 1183582,
+   "wp2025": 987119,
+   "water_share": 10.3,
+   "share_gap_wp2020_pct": 7.7,
+   "share_gap_wp2025_pct": -13.9,
+   "river": true,
+   "change_2020_2025_pct": -16.6
+  },
+  {
+   "group": "Nalbari",
+   "members": [
+    "Nalbari"
+   ],
+   "des2025": 899676,
+   "wp2020": 954803,
+   "wp2025": 889155,
+   "water_share": 7.7,
+   "share_gap_wp2020_pct": 7.8,
+   "share_gap_wp2025_pct": -3.8,
+   "river": false,
+   "change_2020_2025_pct": -6.9
+  },
+  {
+   "group": "Dima Hasao",
+   "members": [
+    "Dima Hasao"
+   ],
+   "des2025": 249628,
+   "wp2020": 280622,
+   "wp2025": 281538,
+   "water_share": 1.0,
+   "share_gap_wp2020_pct": 14.2,
+   "share_gap_wp2025_pct": 9.8,
+   "river": false,
+   "change_2020_2025_pct": 0.3
+  }
+ ]
+}

@@ -1,0 +1,842 @@
+[
+ {
+  "slug": "bajali",
+  "name": "Bajali",
+  "bbox": [
+   90.976325,
+   26.399945,
+   91.306781,
+   26.679396
+  ],
+  "res": 30.0,
+  "nx": 1097,
+  "ny": 1030,
+  "detail": true,
+  "stats": {
+   "buildings": 95295,
+   "pop": 269229,
+   "trees": 1200000,
+   "roads": 586,
+   "built_share": 2.06,
+   "forest_share": 32.8,
+   "water_share": 0.8,
+   "zmax": 62.4
+  }
+ },
+ {
+  "slug": "baksa",
+  "name": "Baksa",
+  "bbox": [
+   90.860295,
+   26.428454,
+   91.803074,
+   26.848716
+  ],
+  "res": 30.0,
+  "nx": 3127,
+  "ny": 1549,
+  "detail": true,
+  "stats": {
+   "buildings": 182279,
+   "pop": 460165,
+   "trees": 1199404,
+   "roads": 3946,
+   "built_share": 0.52,
+   "forest_share": 50.3,
+   "water_share": 2.0,
+   "zmax": 389.7
+  }
+ },
+ {
+  "slug": "barpeta",
+  "name": "Barpeta",
+  "bbox": [
+   90.639592,
+   26.039394,
+   91.311184,
+   26.673992
+  ],
+  "res": 30.0,
+  "nx": 2233,
+  "ny": 2339,
+  "detail": true,
+  "stats": {
+   "buildings": 340440,
+   "pop": 1784421,
+   "trees": 1200000,
+   "roads": 2047,
+   "built_share": 1.97,
+   "forest_share": 19.6,
+   "water_share": 24.8,
+   "zmax": 180.2
+  }
+ },
+ {
+  "slug": "biswanath",
+  "name": "Biswanath",
+  "bbox": [
+   93.046154,
+   26.585404,
+   93.804256,
+   27.005666
+  ],
+  "res": 30.0,
+  "nx": 2511,
+  "ny": 1549,
+  "detail": true,
+  "stats": {
+   "buildings": 152532,
+   "pop": 455328,
+   "trees": 1200000,
+   "roads": 1473,
+   "built_share": 0.86,
+   "forest_share": 29.3,
+   "water_share": 12.6,
+   "zmax": 335.1
+  }
+ },
+ {
+  "slug": "bongaigaon",
+  "name": "Bongaigaon",
+  "bbox": [
+   90.363321,
+   26.168094,
+   90.877963,
+   26.565566
+  ],
+  "res": 30.0,
+  "nx": 1711,
+  "ny": 1465,
+  "detail": true,
+  "stats": {
+   "buildings": 175319,
+   "pop": 863512,
+   "trees": 1199732,
+   "roads": 2649,
+   "built_share": 1.52,
+   "forest_share": 42.9,
+   "water_share": 9.0,
+   "zmax": 518.6
+  }
+ },
+ {
+  "slug": "cachar",
+  "name": "Cachar",
+  "bbox": [
+   92.385821,
+   24.360354,
+   93.276436,
+   25.156925
+  ],
+  "res": 30.0,
+  "nx": 3001,
+  "ny": 2936,
+  "detail": true,
+  "stats": {
+   "buildings": 341850,
+   "pop": 2026251,
+   "trees": 1200000,
+   "roads": 26676,
+   "built_share": 0.66,
+   "forest_share": 68.4,
+   "water_share": 2.3,
+   "zmax": 1730.7
+  }
+ },
+ {
+  "slug": "charaideo",
+  "name": "Charaideo",
+  "bbox": [
+   94.734804,
+   26.898934,
+   95.387544,
+   27.216369
+  ],
+  "res": 30.0,
+  "nx": 2157,
+  "ny": 1170,
+  "detail": true,
+  "stats": {
+   "buildings": 147489,
+   "pop": 567067,
+   "trees": 1200000,
+   "roads": 8004,
+   "built_share": 0.94,
+   "forest_share": 53.7,
+   "water_share": 0.7,
+   "zmax": 405.0
+  }
+ },
+ {
+  "slug": "chirang",
+  "name": "Chirang",
+  "bbox": [
+   90.352963,
+   26.412194,
+   90.973226,
+   26.896485
+  ],
+  "res": 30.0,
+  "nx": 2057,
+  "ny": 1785,
+  "detail": true,
+  "stats": {
+   "buildings": 167896,
+   "pop": 561504,
+   "trees": 1200000,
+   "roads": 3432,
+   "built_share": 0.69,
+   "forest_share": 54.6,
+   "water_share": 1.8,
+   "zmax": 354.8
+  }
+ },
+ {
+  "slug": "darrang",
+  "name": "Darrang",
+  "bbox": [
+   91.732182,
+   26.184384,
+   92.4623,
+   26.680885
+  ],
+  "res": 30.0,
+  "nx": 2426,
+  "ny": 1830,
+  "detail": true,
+  "stats": {
+   "buildings": 292008,
+   "pop": 1084529,
+   "trees": 1199765,
+   "roads": 11248,
+   "built_share": 2.1,
+   "forest_share": 19.4,
+   "water_share": 27.7,
+   "zmax": 202.2
+  }
+ },
+ {
+  "slug": "dhemaji",
+  "name": "Dhemaji",
+  "bbox": [
+   94.196933,
+   27.208974,
+   95.483077,
+   27.880425
+  ],
+  "res": 31.0,
+  "nx": 4095,
+  "ny": 2395,
+  "detail": true,
+  "stats": {
+   "buildings": 410093,
+   "pop": 800520,
+   "trees": 1199740,
+   "roads": 33168,
+   "built_share": 0.76,
+   "forest_share": 27.5,
+   "water_share": 12.8,
+   "zmax": 1161.2
+  }
+ },
+ {
+  "slug": "dhubri",
+  "name": "Dhubri",
+  "bbox": [
+   89.686237,
+   25.878934,
+   90.50472,
+   26.442448
+  ],
+  "res": 30.0,
+  "nx": 2726,
+  "ny": 2077,
+  "detail": true,
+  "stats": {
+   "buildings": 392355,
+   "pop": 1819879,
+   "trees": 1200000,
+   "roads": 5452,
+   "built_share": 1.51,
+   "forest_share": 28.6,
+   "water_share": 11.0,
+   "zmax": 448.7
+  }
+ },
+ {
+  "slug": "dibrugarh",
+  "name": "Dibrugarh",
+  "bbox": [
+   94.527736,
+   27.073224,
+   95.535276,
+   27.675265
+  ],
+  "res": 30.0,
+  "nx": 3320,
+  "ny": 2219,
+  "detail": true,
+  "stats": {
+   "buildings": 700000,
+   "pop": 1546689,
+   "trees": 1199607,
+   "roads": 39493,
+   "built_share": 1.28,
+   "forest_share": 31.2,
+   "water_share": 18.6,
+   "zmax": 488.9
+  }
+ },
+ {
+  "slug": "dima-hasao",
+  "name": "Dima Hasao",
+  "bbox": [
+   92.509064,
+   24.954144,
+   93.491732,
+   25.837263
+  ],
+  "res": 30.0,
+  "nx": 3294,
+  "ny": 3255,
+  "detail": true,
+  "stats": {
+   "buildings": 79235,
+   "pop": 249607,
+   "trees": 1200000,
+   "roads": 3577,
+   "built_share": 0.16,
+   "forest_share": 89.4,
+   "water_share": 1.0,
+   "zmax": 1953.5
+  }
+ },
+ {
+  "slug": "goalpara",
+  "name": "Goalpara",
+  "bbox": [
+   90.1067,
+   25.870434,
+   91.114698,
+   26.255154
+  ],
+  "res": 30.0,
+  "nx": 3360,
+  "ny": 1418,
+  "detail": true,
+  "stats": {
+   "buildings": 266963,
+   "pop": 1175312,
+   "trees": 1199867,
+   "roads": 1769,
+   "built_share": 1.43,
+   "forest_share": 38.3,
+   "water_share": 14.2,
+   "zmax": 560.0
+  }
+ },
+ {
+  "slug": "golaghat",
+  "name": "Golaghat",
+  "bbox": [
+   93.27206,
+   25.796784,
+   94.194018,
+   26.799552
+  ],
+  "res": 30.0,
+  "nx": 3067,
+  "ny": 3696,
+  "detail": true,
+  "stats": {
+   "buildings": 340498,
+   "pop": 1245962,
+   "trees": 1200000,
+   "roads": 18588,
+   "built_share": 1.16,
+   "forest_share": 40.8,
+   "water_share": 4.8,
+   "zmax": 463.5
+  }
+ },
+ {
+  "slug": "hailakandi",
+  "name": "Hailakandi",
+  "bbox": [
+   92.401891,
+   24.119474,
+   92.794321,
+   24.892441
+  ],
+  "res": 30.0,
+  "nx": 1325,
+  "ny": 2849,
+  "detail": true,
+  "stats": {
+   "buildings": 152366,
+   "pop": 769501,
+   "trees": 1199315,
+   "roads": 11897,
+   "built_share": 0.39,
+   "forest_share": 68.7,
+   "water_share": 1.7,
+   "zmax": 629.1
+  }
+ },
+ {
+  "slug": "hojai",
+  "name": "Hojai",
+  "bbox": [
+   92.691008,
+   25.699604,
+   93.265907,
+   26.222422
+  ],
+  "res": 30.0,
+  "nx": 1918,
+  "ny": 1927,
+  "detail": true,
+  "stats": {
+   "buildings": 214043,
+   "pop": 1223388,
+   "trees": 1199831,
+   "roads": 2443,
+   "built_share": 1.81,
+   "forest_share": 44.5,
+   "water_share": 0.6,
+   "zmax": 818.7
+  }
+ },
+ {
+  "slug": "jorhat",
+  "name": "Jorhat",
+  "bbox": [
+   93.975289,
+   26.335434,
+   94.6188,
+   26.983598
+  ],
+  "res": 30.0,
+  "nx": 2134,
+  "ny": 2389,
+  "detail": true,
+  "stats": {
+   "buildings": 240966,
+   "pop": 1079118,
+   "trees": 1198523,
+   "roads": 7553,
+   "built_share": 2.0,
+   "forest_share": 44.3,
+   "water_share": 2.1,
+   "zmax": 403.2
+  }
+ },
+ {
+  "slug": "kamrup",
+  "name": "Kamrup",
+  "bbox": [
+   90.923049,
+   25.709404,
+   91.838427,
+   26.590082
+  ],
+  "res": 30.0,
+  "nx": 3049,
+  "ny": 3246,
+  "detail": true,
+  "stats": {
+   "buildings": 583288,
+   "pop": 1772614,
+   "trees": 1200000,
+   "roads": 26994,
+   "built_share": 2.23,
+   "forest_share": 45.7,
+   "water_share": 7.3,
+   "zmax": 1115.7
+  }
+ },
+ {
+  "slug": "kamrup-metropolitan",
+  "name": "Kamrup Metropolitan",
+  "bbox": [
+   91.471979,
+   25.877874,
+   92.194438,
+   26.267749
+  ],
+  "res": 30.0,
+  "nx": 2408,
+  "ny": 1437,
+  "detail": true,
+  "stats": {
+   "buildings": 288831,
+   "pop": 1466755,
+   "trees": 1199149,
+   "roads": 19166,
+   "built_share": 7.03,
+   "forest_share": 67.9,
+   "water_share": 1.8,
+   "zmax": 736.0
+  }
+ },
+ {
+  "slug": "karbi-anglong-east",
+  "name": "Karbi Anglong East",
+  "bbox": [
+   92.78108,
+   25.515224,
+   93.913571,
+   26.609152
+  ],
+  "res": 30.0,
+  "nx": 3775,
+  "ny": 4032,
+  "detail": true,
+  "stats": {
+   "buildings": 228557,
+   "pop": 750842,
+   "trees": 1199511,
+   "roads": 18495,
+   "built_share": 0.26,
+   "forest_share": 86.4,
+   "water_share": 0.2,
+   "zmax": 1360.6
+  }
+ },
+ {
+  "slug": "karbi-anglong-west",
+  "name": "Karbi Anglong West",
+  "bbox": [
+   92.135067,
+   25.537404,
+   93.09214,
+   26.164405
+  ],
+  "res": 30.0,
+  "nx": 3196,
+  "ny": 2311,
+  "detail": true,
+  "stats": {
+   "buildings": 89030,
+   "pop": 367285,
+   "trees": 1197631,
+   "roads": 3352,
+   "built_share": 0.12,
+   "forest_share": 78.8,
+   "water_share": 0.5,
+   "zmax": 1211.8
+  }
+ },
+ {
+  "slug": "karimganj",
+  "name": "Karimganj",
+  "bbox": [
+   92.196832,
+   24.234434,
+   92.602836,
+   24.930077
+  ],
+  "res": 30.0,
+  "nx": 1370,
+  "ny": 2564,
+  "detail": true,
+  "stats": {
+   "buildings": 220640,
+   "pop": 1432108,
+   "trees": 1200000,
+   "roads": 7833,
+   "built_share": 0.56,
+   "forest_share": 64.6,
+   "water_share": 1.1,
+   "zmax": 618.3
+  }
+ },
+ {
+  "slug": "kokrajhar",
+  "name": "Kokrajhar",
+  "bbox": [
+   89.83177,
+   26.139774,
+   90.468516,
+   26.915454
+  ],
+  "res": 30.0,
+  "nx": 2114,
+  "ny": 2859,
+  "detail": true,
+  "stats": {
+   "buildings": 330055,
+   "pop": 1033642,
+   "trees": 1198225,
+   "roads": 4365,
+   "built_share": 0.52,
+   "forest_share": 54.1,
+   "water_share": 1.3,
+   "zmax": 385.0
+  }
+ },
+ {
+  "slug": "lakhimpur",
+  "name": "Lakhimpur",
+  "bbox": [
+   93.683617,
+   26.778744,
+   94.563441,
+   27.522138
+  ],
+  "res": 30.0,
+  "nx": 2905,
+  "ny": 2740,
+  "detail": true,
+  "stats": {
+   "buildings": 365685,
+   "pop": 1216640,
+   "trees": 1200000,
+   "roads": 12045,
+   "built_share": 0.84,
+   "forest_share": 31.5,
+   "water_share": 8.1,
+   "zmax": 344.0
+  }
+ },
+ {
+  "slug": "majuli",
+  "name": "Majuli",
+  "bbox": [
+   93.748321,
+   26.709484,
+   94.60982,
+   27.236371
+  ],
+  "res": 30.0,
+  "nx": 2849,
+  "ny": 1942,
+  "detail": true,
+  "stats": {
+   "buildings": 57468,
+   "pop": 194995,
+   "trees": 1199602,
+   "roads": 13593,
+   "built_share": 0.39,
+   "forest_share": 11.4,
+   "water_share": 43.5,
+   "zmax": 96.9
+  }
+ },
+ {
+  "slug": "morigaon",
+  "name": "Morigaon",
+  "bbox": [
+   91.939793,
+   26.047504,
+   92.597977,
+   26.498424
+  ],
+  "res": 30.0,
+  "nx": 2190,
+  "ny": 1662,
+  "detail": true,
+  "stats": {
+   "buildings": 240998,
+   "pop": 1116218,
+   "trees": 1200000,
+   "roads": 8841,
+   "built_share": 1.71,
+   "forest_share": 25.5,
+   "water_share": 10.3,
+   "zmax": 453.8
+  }
+ },
+ {
+  "slug": "nagaon",
+  "name": "Nagaon",
+  "bbox": [
+   92.386188,
+   25.947354,
+   93.336362,
+   26.712182
+  ],
+  "res": 30.0,
+  "nx": 3160,
+  "ny": 2819,
+  "detail": true,
+  "stats": {
+   "buildings": 395470,
+   "pop": 2070144,
+   "trees": 1199639,
+   "roads": 8015,
+   "built_share": 2.18,
+   "forest_share": 37.6,
+   "water_share": 3.0,
+   "zmax": 726.1
+  }
+ },
+ {
+  "slug": "nalbari",
+  "name": "Nalbari",
+  "bbox": [
+   91.208201,
+   26.133094,
+   91.603718,
+   26.591882
+  ],
+  "res": 30.0,
+  "nx": 1315,
+  "ny": 1691,
+  "detail": true,
+  "stats": {
+   "buildings": 258125,
+   "pop": 899617,
+   "trees": 1197493,
+   "roads": 5793,
+   "built_share": 2.26,
+   "forest_share": 30.2,
+   "water_share": 7.7,
+   "zmax": 68.3
+  }
+ },
+ {
+  "slug": "sivasagar",
+  "name": "Sivasagar",
+  "bbox": [
+   94.38526,
+   26.700214,
+   94.963761,
+   27.259387
+  ],
+  "res": 30.0,
+  "nx": 1913,
+  "ny": 2061,
+  "detail": true,
+  "stats": {
+   "buildings": 160279,
+   "pop": 775123,
+   "trees": 1199259,
+   "roads": 5690,
+   "built_share": 2.05,
+   "forest_share": 38.6,
+   "water_share": 1.9,
+   "zmax": 319.6
+  }
+ },
+ {
+  "slug": "sonitpur",
+  "name": "Sonitpur",
+  "bbox": [
+   92.314608,
+   26.482024,
+   93.176044,
+   27.050693
+  ],
+  "res": 30.0,
+  "nx": 2854,
+  "ny": 2096,
+  "detail": true,
+  "stats": {
+   "buildings": 365530,
+   "pop": 1788490,
+   "trees": 1200000,
+   "roads": 4745,
+   "built_share": 1.27,
+   "forest_share": 31.3,
+   "water_share": 14.9,
+   "zmax": 480.7
+  }
+ },
+ {
+  "slug": "south-salmara-mankachar",
+  "name": "South Salmara-Mankachar",
+  "bbox": [
+   89.807287,
+   25.462414,
+   90.208007,
+   26.08833
+  ],
+  "res": 30.0,
+  "nx": 1339,
+  "ny": 2307,
+  "detail": true,
+  "stats": {
+   "buildings": 151345,
+   "pop": 453360,
+   "trees": 1199683,
+   "roads": 2369,
+   "built_share": 1.2,
+   "forest_share": 11.2,
+   "water_share": 35.3,
+   "zmax": 115.7
+  }
+ },
+ {
+  "slug": "tamulpur",
+  "name": "Tamulpur",
+  "bbox": [
+   91.394752,
+   26.434685,
+   91.802084,
+   26.848707
+  ],
+  "res": 30.0,
+  "nx": 1351,
+  "ny": 1526,
+  "detail": true,
+  "stats": {
+   "buildings": 138640,
+   "pop": 509754,
+   "trees": 1200000,
+   "roads": 2585,
+   "built_share": 0.9,
+   "forest_share": 37.7,
+   "water_share": 1.4,
+   "zmax": 445.9
+  }
+ },
+ {
+  "slug": "tinsukia",
+  "name": "Tinsukia",
+  "bbox": [
+   95.198825,
+   27.209784,
+   96.034776,
+   27.985735
+  ],
+  "res": 30.0,
+  "nx": 2749,
+  "ny": 2860,
+  "detail": true,
+  "stats": {
+   "buildings": 698579,
+   "pop": 1548886,
+   "trees": 1200000,
+   "roads": 20242,
+   "built_share": 0.73,
+   "forest_share": 54.9,
+   "water_share": 7.3,
+   "zmax": 618.8
+  }
+ },
+ {
+  "slug": "udalguri",
+  "name": "Udalguri",
+  "bbox": [
+   91.691656,
+   26.462344,
+   92.43377,
+   26.947992
+  ],
+  "res": 30.0,
+  "nx": 2460,
+  "ny": 1790,
+  "detail": true,
+  "stats": {
+   "buildings": 254556,
+   "pop": 969888,
+   "trees": 1198824,
+   "roads": 1769,
+   "built_share": 0.99,
+   "forest_share": 34.8,
+   "water_share": 2.0,
+   "zmax": 541.1
+  }
+ }
+]

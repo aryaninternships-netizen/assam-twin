@@ -1,0 +1,168 @@
+"# MoHFW Technical Group projection (state, 1 March) and DES Assam district split; Statistical Handbook Assam 2025 tables 1.08 and 1.01"
+level,name,year,population
+state,Assam,2011,31206000
+state,Assam,2012,31598000
+state,Assam,2013,31991000
+state,Assam,2014,32383000
+state,Assam,2015,32776000
+state,Assam,2016,33168000
+state,Assam,2017,33543000
+state,Assam,2018,33918000
+state,Assam,2019,34293000
+state,Assam,2020,34668000
+state,Assam,2021,35043000
+state,Assam,2022,35378000
+state,Assam,2023,35713000
+state,Assam,2024,36047000
+state,Assam,2025,36382000
+state,Assam,2026,36717000
+state,Assam,2027,37012000
+state,Assam,2028,37308000
+state,Assam,2029,37604000
+state,Assam,2030,37900000
+state,Assam,2031,38196000
+state,Assam,2032,38437000
+state,Assam,2033,38677000
+state,Assam,2034,38918000
+state,Assam,2035,39158000
+state,Assam,2036,39399000
+district,Kokrajhar,2011,887142
+district,Kokrajhar,2024,1024813
+district,Kokrajhar,2025,1034344
+district,Kokrajhar,2026,1043860
+district,Dhubri,2011,1560589
+district,Dhubri,2024,1802769
+district,Dhubri,2025,1819535
+district,Dhubri,2026,1836274
+district,Goalpara,2011,1008183
+district,Goalpara,2024,1164638
+district,Goalpara,2025,1175469
+district,Goalpara,2026,1186283
+district,Barpeta,2011,1439806
+district,Barpeta,2024,1663242
+district,Barpeta,2025,1678710
+district,Barpeta,2026,1694155
+district,Morigaon,2011,957423
+district,Morigaon,2024,1106001
+district,Morigaon,2025,1116286
+district,Morigaon,2026,1126556
+district,Nagaon,2011,1774798
+district,Nagaon,2024,2050220
+district,Nagaon,2025,2069287
+district,Nagaon,2026,2088324
+district,Sonitpur,2011,1533660
+district,Sonitpur,2024,1771661
+district,Sonitpur,2025,1788137
+district,Sonitpur,2026,1804588
+district,Lakhimpur,2011,1042137
+district,Lakhimpur,2024,1203861
+district,Lakhimpur,2025,1215057
+district,Lakhimpur,2026,1226235
+district,Dhemaji,2011,686133
+district,Dhemaji,2024,792611
+district,Dhemaji,2025,799982
+district,Dhemaji,2026,807342
+district,Tinsukia,2011,1327929
+district,Tinsukia,2024,1534004
+district,Tinsukia,2025,1548270
+district,Tinsukia,2026,1562514
+district,Dibrugarh,2011,1326335
+district,Dibrugarh,2024,1532162
+district,Dibrugarh,2025,1546411
+district,Dibrugarh,2026,1560638
+district,Sivasagar,2011,664823
+district,Sivasagar,2024,767994
+district,Sivasagar,2025,775136
+district,Sivasagar,2026,782267
+district,Jorhat,2011,924952
+district,Jorhat,2024,1068491
+district,Jorhat,2025,1078428
+district,Jorhat,2026,1088349
+district,Golaghat,2011,1066888
+district,Golaghat,2024,1232453
+district,Golaghat,2025,1243915
+district,Golaghat,2026,1255359
+district,Karbi Anglong,2011,643140
+district,Karbi Anglong,2024,742946
+district,Karbi Anglong,2025,749855
+district,Karbi Anglong,2026,756754
+district,Dima Hasao,2011,214102
+district,Dima Hasao,2024,247327
+district,Dima Hasao,2025,249628
+district,Dima Hasao,2026,251924
+district,Cachar,2011,1736617
+district,Cachar,2024,2006114
+district,Cachar,2025,2024771
+district,Cachar,2026,2043399
+district,Sribhumi,2011,1228686
+district,Sribhumi,2024,1419360
+district,Sribhumi,2025,1432560
+district,Sribhumi,2026,1445739
+district,Hailakandi,2011,659296
+district,Hailakandi,2024,761609
+district,Hailakandi,2025,768692
+district,Hailakandi,2026,775764
+district,Bongaigaon,2011,738804
+district,Bongaigaon,2024,853455
+district,Bongaigaon,2025,861392
+district,Bongaigaon,2026,869317
+district,Chirang,2011,482162
+district,Chirang,2024,556986
+district,Chirang,2025,562166
+district,Chirang,2026,567338
+district,Kamrup,2011,1517542
+district,Kamrup,2024,1753042
+district,Kamrup,2025,1769345
+district,Kamrup,2026,1785623
+district,Kamrup Metro,2011,1253938
+district,Kamrup Metro,2024,1448530
+district,Kamrup Metro,2025,1462002
+district,Kamrup Metro,2026,1475452
+district,Nalbari,2011,771639
+district,Nalbari,2024,891386
+district,Nalbari,2025,899676
+district,Nalbari,2026,907953
+district,Baksa,2011,624173
+district,Baksa,2024,721035
+district,Baksa,2025,727741
+district,Baksa,2026,734436
+district,Darrang,2011,928500
+district,Darrang,2024,1072589
+district,Darrang,2025,1082564
+district,Darrang,2026,1092524
+district,Udalguri,2011,831668
+district,Udalguri,2024,960730
+district,Udalguri,2025,969665
+district,Udalguri,2026,978586
+district,Biswanath,2011,390450
+district,Biswanath,2024,451042
+district,Biswanath,2025,455237
+district,Biswanath,2026,459425
+district,Charaideo,2011,486227
+district,Charaideo,2024,561682
+district,Charaideo,2025,566906
+district,Charaideo,2026,572121
+district,Hojai,2011,1048970
+district,Hojai,2024,1211754
+district,Hojai,2025,1223024
+district,Hojai,2026,1234276
+district,Majuli,2011,167304
+district,Majuli,2024,193267
+district,Majuli,2025,195064
+district,Majuli,2026,196859
+district,South Salmara,2011,388669
+district,South Salmara,2024,448985
+district,South Salmara,2025,453160
+district,South Salmara,2026,457329
+district,West K.Anglong,2011,313173
+district,West K.Anglong,2024,361773
+district,West K.Anglong,2025,365137
+district,West K.Anglong,2026,368496
+district,Bajali,2011,253816
+district,Bajali,2024,293204
+district,Bajali,2025,295931
+district,Bajali,2026,298654
+district,Tamulpur,2011,325902
+district,Tamulpur,2024,376477
+district,Tamulpur,2025,379978
+district,Tamulpur,2026,383474

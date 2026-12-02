@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Assam Flood</title>
+<meta name="description" content="Assam flood alerts, forecast warning times and 3D flood maps.">
+<meta name="theme-color" content="#06121f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Assam Flood">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root { --fg: #eef5fa; --mute: #a9b8c4; --dim: rgba(238,245,250,.45); --acc: #7cc8ff;
+    --red: #ff5a5f; --amber: #ffad33; --yellow: #ffd95a; --r: 22px; --font: 'Montserrat', -apple-system, system-ui, sans-serif; --disp: 'Montserrat Alternates', 'Montserrat', sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sky: #7cc8ff; --beacon: #ff3b2f; --ink: #0b1015; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; color: var(--fg); font: 16px/1.45 var(--font); font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; }
+  /* water-light background: deep blue with slow drifting glows, seen through the glass */
+  body { background: #030405; }
+  .sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(120% 80% at 50% -10%, #0c2236 0%, #05090e 55%, #030405 100%); }
+  .sky i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .32; animation: drift 22s ease-in-out infinite alternate; }
+  .sky i:nth-child(1) { width: 70vw; height: 70vw; left: -15vw; top: -10vw; background: #2a7fd4; }
+  .sky i:nth-child(2) { width: 60vw; height: 60vw; right: -20vw; top: 30vh; background: #1d6f8a; animation-duration: 28s; }
+  .sky i:nth-child(3) { width: 55vw; height: 55vw; left: 10vw; bottom: -20vw; background: #2b3f8f; animation-duration: 34s; }
+  @keyframes drift { to { transform: translate(8vw, 6vh) scale(1.15); } }
+  /* live dusk-over-the-Brahmaputra scene (WebGL); the gradient above stays as the fallback */
+  #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; opacity: 0; transition: opacity 1.2s ease; }
+  #bg.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .sky i { animation: none; } }
+  /* liquid glass */
+  .glass { position: relative; background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.05)); -webkit-backdrop-filter: blur(26px) saturate(170%); backdrop-filter: blur(26px) saturate(170%);
+    border: 1px solid rgba(255,255,255,.18); border-radius: var(--r); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(255,255,255,.04), 0 12px 40px rgba(0,0,0,.28); }
+  .glass::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(120% 60% at 15% 0%, rgba(255,255,255,.22), transparent 55%); mix-blend-mode: soft-light; }
+  header { padding: calc(env(safe-area-inset-top) + 22px) 22px 6px; max-width: 620px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; }
+  h1 { font: 500 30px/1.05 var(--disp); letter-spacing: -.03em; margin: 0; text-transform: lowercase; display: flex; align-items: center; gap: 10px; }
+  h1 img { width: 30px; height: 30px; border-radius: 8px; }
+  .eyebrow { font: 600 9.5px var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--sky); display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+  .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--sky); opacity: .7; }
+  .when { font: 400 11px var(--mono); letter-spacing: .08em; color: var(--dim); margin-top: 6px; text-transform: uppercase; }
+  .pill { font-size: 11px; font-weight: 700; letter-spacing: .04em; padding: 5px 10px; border-radius: 999px; }
+  .drill { background: rgba(140,110,255,.35); border: 1px solid rgba(190,170,255,.5); }
+  main { padding: 12px 18px calc(env(safe-area-inset-bottom) + 110px); max-width: 620px; margin: 0 auto; }
+  .tab { display: none; animation: fade .35s ease; } .tab.on { display: block; } @keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+  .card { padding: 20px; margin-bottom: 14px; }
+  /* hero status */
+  .hero { padding: 24px 22px; overflow: hidden; }
+  .hero .glow { position: absolute; width: 220px; height: 220px; border-radius: 50%; right: -60px; top: -80px; filter: blur(40px); opacity: .55; }
+  .hero .lvl { font: 600 10px var(--font); letter-spacing: .16em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+  .beacon { width: 8px; height: 8px; border-radius: 50%; background: var(--beacon); box-shadow: 0 0 0 0 rgba(255,59,47,.6); animation: ping 1.6s infinite; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(255,59,47,0); } 100% { box-shadow: 0 0 0 0 rgba(255,59,47,0); } }
+  .hero .big { font: 400 40px/1.02 var(--disp); letter-spacing: -.04em; margin: 10px 0 6px; text-transform: lowercase; }
+  .hero .line { color: var(--mute); font-size: 15px; }
+  .stats { display: flex; gap: 22px; margin-top: 16px; } .stats b { display: block; font: 500 22px/1.1 var(--disp); letter-spacing: -.03em; } .stats span { font: 400 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+  .d { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; box-shadow: 0 0 12px currentColor; }
+  .d .n { font: 500 19px var(--disp); letter-spacing: -.02em; text-transform: lowercase; } .d .m { font: 400 11px var(--mono); letter-spacing: .04em; color: var(--mute); margin-top: 2px; }
+  .chev { margin-left: auto; color: var(--dim); transition: transform .25s; } .open .chev { transform: rotate(90deg); }
+  .more { display: none; margin-top: 14px; } .open .more { display: block; }
+  .st { padding: 10px 0; border-top: 1px solid rgba(255,255,255,.08); } .st b { font-weight: 600; } .st div { font-size: 13px; color: var(--mute); }
+  .todo { margin-top: 12px; font-size: 14px; } .todo div { padding: 6px 0 6px 22px; position: relative; color: var(--fg); }
+  .todo div::before { content: ''; position: absolute; left: 4px; top: 13px; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 500 17px var(--disp); letter-spacing: -.02em; padding: 13px 22px; border-radius: 999px; margin-top: 16px;
+    background: #a9d8ff; box-shadow: 0 8px 24px rgba(124,200,255,.22); text-transform: lowercase; }
+  .btn::after { content: '↗'; font-family: var(--font); }
+  .btn.soft { background: rgba(255,255,255,.08); color: var(--fg); border: 1px solid rgba(124,200,255,.35); box-shadow: none; }
+  .muted { color: var(--mute); font-size: 14px; } .note { font: 400 10.5px/1.6 var(--mono); letter-spacing: .03em; color: var(--dim); margin: 8px 4px 0; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.07); } .row:last-child { border-bottom: 0; }
+  .row .n { flex: 1; font-size: 15px; } .row .v { font: 500 12.5px var(--mono); min-width: 72px; text-align: right; color: var(--fg); }
+  .bar { height: 4px; border-radius: 2px; background: rgba(255,255,255,.08); margin-top: 7px; overflow: hidden; } .bar i { display: block; height: 100%; border-radius: 2px; }
+  input[type=search] { width: 100%; color: var(--fg); font: 16px var(--font); padding: 14px 18px; margin-bottom: 14px; outline: none; }
+  input[type=search]::placeholder { color: var(--dim); }
+  h2 { font: 500 24px/1.15 var(--disp); margin: 0 0 6px; letter-spacing: -.03em; text-transform: lowercase; }
+  /* floating glass tab bar */
+  nav.glass { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 9; display: flex; gap: 2px; padding: 6px; border-radius: 999px; width: min(92vw, 420px); }
+  nav button { flex: 1; background: none; border: 0; color: var(--mute); font: 500 9.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 8px 0 6px; border-radius: 999px; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: color .2s, background .25s; }
+  nav button svg { width: 22px; height: 22px; } nav button.on { color: var(--sky); background: rgba(124,200,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+  .corner { position: fixed; width: 18px; height: 18px; border-color: rgba(238,245,250,.35); border-style: solid; z-index: 8; pointer-events: none; }
+  .c1 { top: calc(env(safe-area-inset-top) + 10px); left: 10px; border-width: 1px 0 0 1px; } .c2 { top: calc(env(safe-area-inset-top) + 10px); right: 10px; border-width: 1px 1px 0 0; }
+  #install { display: none; padding: 14px 18px; font-size: 14px; }
+  #install b { font-weight: 650; }
+</style>
+</head>
+<body>
+<div class="sky"><i></i><i></i><i></i></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<i class="corner c1"></i><i class="corner c2"></i>
+<header><div><h1><img src="icons/icon-192.png" alt="">assam flood</h1><div class="eyebrow">Flood intelligence · Assam</div><div class="when" id="issued">Loading…</div></div><span class="pill drill" id="drill" hidden>DRILL</span></header>
+<main>
+  <div class="glass" id="install"><b>Add to Home Screen</b><div class="muted" id="howto" style="margin-top:2px"></div></div>
+
+  <section class="tab on" id="t-alerts">
+    <div class="glass card hero" id="hero"><div class="glow" id="glow"></div><div class="lvl"><span class="beacon" id="beacon"></span><span id="hlvl">Today</span></div><div class="big" id="hbig">Loading…</div><div class="line" id="hline"></div><div class="stats" id="hstats"></div></div>
+    <div id="dlist"></div>
+    <div class="note" id="anote"></div>
+  </section>
+
+  <section class="tab" id="t-forecast">
+    <div class="glass card"><h2>Days of warning</h2><div class="muted">How far ahead the flood forecast has been reliable in each district, tested on 2003-2022.</div></div>
+    <input class="glass" type="search" id="q" placeholder="Search district">
+    <div class="glass card" id="flist" style="padding-top:6px;padding-bottom:6px"></div>
+    <div class="note">GloFAS forecasts checked against the GloFAS reanalysis (model world). Few past floods make short times uncertain.</div>
+  </section>
+
+  <section class="tab" id="t-story">
+    <div class="glass card"><h2>Guided tour</h2><div class="muted">From a global river forecast to a district alert: June 2022 replayed river by river, checked against real floods, then inside one district, street by street.</div>
+      <a class="btn" href="index.html?tour">play tour</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a class="btn soft" href="index.html?tour&amp;pick">pick a district</a><a class="btn soft" href="district.html?d=nalbari&amp;deep=2022-06-17&amp;tour=1">nalbari deep dive</a></div></div>
+    <div class="glass card"><h2>June 2022, replayed</h2><div class="muted">Flood water spreads across Assam day by day, and each district lights up when the forecast would have warned it.</div>
+      <a class="btn" href="index.html?story=2022">play · 50 s</a></div>
+    <div class="glass card"><h2>Dibrugarh in 3D</h2><div class="muted">Real rain and a rising Brahmaputra, simulated street by street.</div>
+      <a class="btn soft" href="index.html?demo=flood">play demo</a></div>
+  </section>
+
+  <section class="tab" id="t-map">
+    <div class="glass card"><h2>Assam in 3D</h2><div class="muted">35 districts, rivers, rain and flood layers. Best on Wi-Fi.</div>
+      <a class="btn" href="index.html">open 3d map</a></div>
+    <div class="note">IMD rainfall · ILDAS (IIT Delhi) · GloFAS via Open-Meteo · MoHFW projection · OSM, Microsoft, Google buildings. Model output; alerts uncalibrated.</div>
+  </section>
+</main>
+<nav class="glass">
+  <button class="on" data-t="alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>Alerts</button>
+  <button data-t="forecast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg>Warning</button>
+  <button data-t="story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5v-7z"/></svg>Story</button>
+  <button data-t="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>3D</button>
+</nav>
+<script>
+// ---- background: dusk over the Brahmaputra. Sky gradient with a warm horizon, drifting clouds, faint hills, a rippling river
+// reflecting the sky; dark veil for legibility. Half resolution, ~30 fps, paused when hidden, frozen for reduced motion.
+(() => {
+  const cv = document.getElementById('bg'), gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+  if (!gl) return;
+  const vs = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }';
+  const fs = `precision mediump float; uniform vec2 R; uniform float T;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+    float fbm(vec2 p){ float v = 0., a = .5; for (int k = 0; k < 5; k++){ v += a*n(p); p *= 2.03; a *= .5; } return v; }
+    vec3 sky(float y, float x){                                   // y: 0 at horizon, 1 at top
+      vec3 top = vec3(.015, .03, .09), mid = vec3(.09, .13, .33), rose = vec3(.48, .24, .44), hor = vec3(.98, .52, .36), sun = vec3(1., .66, .40);
+      vec3 c = mix(hor, rose, smoothstep(0., .10, y)); c = mix(c, mid, smoothstep(.06, .34, y)); c = mix(c, top, smoothstep(.3, 1., y));
+      float dx = x - .68;
+      c += sun * exp(-dx * dx * 9.) * exp(-y * 7.) * .7;                  // warm glow over the horizon, right of centre
+      c += vec3(1., .85, .6) * smoothstep(.05, .0, length(vec2(dx * 1.7, y - .015))) * 1.2;   // low sun, half behind the hills
+      return c; }
+    void main(){
+      vec2 uv = gl_FragCoord.xy / R; float asp = R.x / R.y, hz = .40;   // horizon at 40% from the bottom
+      vec3 col;
+      if (uv.y > hz) {
+        float y = (uv.y - hz) / (1. - hz); col = sky(y, uv.x);
+        vec2 q = vec2(uv.x * asp * 1.6, y * 3.2) + vec2(T * .012, 0.);
+        float cl = smoothstep(.48, .84, fbm(q + fbm(q * .6 + T * .01)));       // thin drifting clouds, lit from below near the horizon
+        vec3 lit = mix(vec3(.16, .15, .28), vec3(.95, .55, .45), exp(-y * 3.5) * (.5 + .5 * exp(-pow((uv.x - .68) * 2., 2.))));
+        col = mix(col, lit, cl * .7 * smoothstep(.03, .25, y));
+        vec2 sg = floor(vec2(uv.x * asp, uv.y) * 180.), sf = fract(vec2(uv.x * asp, uv.y) * 180.) - .5;   // faint stars high up
+        float st = step(.992, h(sg)) * smoothstep(.35, .0, length(sf)) * smoothstep(.35, .8, y) * (1. - cl) * (.6 + .4 * sin(T * 1.7 + h(sg + 3.) * 40.));
+        col += vec3(.8, .88, 1.) * st * .8;
+        float hill = hz + .035 * fbm(vec2(uv.x * 4. * asp, 1.)) + .008;        // distant hills
+        if (uv.y < hill + .0) col = mix(col, vec3(.02, .035, .06), smoothstep(hill + .002, hill - .004, uv.y));
+      } else {
+        float d = (hz - uv.y) / hz;                                              // 0 at horizon, 1 at the bottom
+        float z = 1. / (d + .05);                                                // perspective: ripples shrink towards the horizon
+        vec2 w = vec2(uv.x * asp * 2.2 * z * .25, z * 1.4 + T * .35);
+        float rip = fbm(w) - .5, rip2 = fbm(w * 2.3 + 7.) - .5;
+        float ry = clamp(d * .9 + rip * .18 + rip2 * .08, 0., 1.);             // mirror the sky, distorted
+        col = sky(ry, uv.x + rip * .06) * .6;
+        col += vec3(1., .62, .38) * exp(-pow((uv.x + rip * .05 - .68) * (5. - 3. * d), 2.)) * (1. - d) * .45 * smoothstep(-.05, .2, rip2);   // glitter path under the sun
+        col = mix(col, vec3(.01, .025, .05), smoothstep(.2, 1., d) * .75);      // darker towards you
+      }
+      col *= mix(.6, .88, uv.y);                                                 // veil for legibility
+      vec2 v = uv - .5; col *= 1. - dot(v, v) * .9;                              // vignette
+      gl_FragColor = vec4(pow(col, vec3(.95)), 1.); }`;
+  const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs); if (!v || !f) return;
+  const pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uR = gl.getUniformLocation(pr, 'R'), uT = gl.getUniformLocation(pr, 'T');
+  const size = () => { const k = Math.min(devicePixelRatio || 1, 2) * .5; cv.width = Math.round(innerWidth * k); cv.height = Math.round(innerHeight * k); gl.viewport(0, 0, cv.width, cv.height); };
+  size(); addEventListener('resize', size);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now(); let last = 0;
+  const draw = now => { if (!document.hidden && now - last > 33) { last = now; gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, still ? 20 : (now - t0) / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    if (!still) requestAnimationFrame(draw); };
+  requestAnimationFrame(t => { draw(t); cv.classList.add('on'); if (still) draw(t + 100); });
+})();
+const $ = s => document.querySelector(s);
+const day = s => new Date(s + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const lakh = n => n >= 1e5 ? `${(n / 1e5).toFixed(1)} lakh` : (Math.round(n / 100) * 100).toLocaleString('en-IN');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const LBL = { RED: 'Act now', AMBER: 'Get ready', YELLOW: 'Be aware' }, CV = { RED: 'var(--red)', AMBER: 'var(--amber)', YELLOW: 'var(--yellow)' };
+const show = t => { document.querySelectorAll('.tab').forEach(e => e.classList.toggle('on', e.id === 't-' + t)); document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  try { localStorage.setItem('tab', t); } catch {} scrollTo(0, 0); };
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.t));
+try { const t = localStorage.getItem('tab'); if (t && document.getElementById('t-' + t)) show(t); } catch {}
+if (!(matchMedia('(display-mode: standalone)').matches || navigator.standalone)) { $('#install').style.display = 'block'; $('#install').classList.add('card');
+  $('#howto').textContent = /iphone|ipad|ipod/i.test(navigator.userAgent) ? 'In Safari tap Share, then "Add to Home Screen".' : 'Browser menu (⋮), then "Install app" or "Add to Home screen".'; }
+// alerts: one hero for the worst district, the rest as quiet rows
+fetch('overview/alerts_latest.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(AL => {
+  if (!AL) { $('#hbig').textContent = 'No alert run yet'; $('#issued').textContent = ''; return; }
+  $('#issued').textContent = `Issued ${day(AL.issued)} ${AL.issued.slice(0, 4)}`; $('#drill').hidden = AL.mode !== 'drill';
+  const ds = AL.districts, top = ds[0];
+  if (!top) { $('#beacon').style.display = 'none'; $('#hlvl').textContent = 'All clear'; $('#hlvl').style.color = '#7ff0c8'; $('#hbig').textContent = 'No flood expected'; $('#hline').textContent = 'Next 15 days, at the river points covered.'; $('#glow').style.background = '#2bd4a0'; }
+  else { $('#hlvl').textContent = LBL[top.level]; $('#hlvl').style.color = CV[top.level]; $('#beacon').style.display = top.level === 'RED' ? '' : 'none'; $('#glow').style.background = CV[top.level];
+    $('#hbig').textContent = top.name; $('#hline').textContent = `${top.severity[0].toUpperCase() + top.severity.slice(1)} flood from ${day(top.onset)}`;
+    $('#hstats').innerHTML = `<div><b>${lakh(top.people)}</b><span>people at risk</span></div><div><b>${day(top.peak).split(' ').slice(1).join(' ')}</b><span>peak</span></div><div><b>${top.stretches.length}</b><span>rivers</span></div>`; }
+  $('#dlist').innerHTML = ds.map(d => `<div class="glass card dc"><div class="d"><span class="dot" style="color:${CV[d.level]};background:${CV[d.level]}"></span>
+      <div><div class="n">${esc(d.name)}</div><div class="m">${LBL[d.level]} · from ${day(d.onset)} · ${lakh(d.people)}</div></div><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></div>
+    <div class="more">${d.stretches.map(s => `<div class="st"><b>${esc(s.river)}</b><div>${lakh(s.people)} people · ${s.places.slice(0, 3).map(esc).join(', ')} · from ${day(s.onset)}</div></div>`).join('')}
+      <div class="todo">${d.actions.map(a => `<div>${esc(a)}</div>`).join('')}</div>
+      <a class="btn" href="index.html?alert=${encodeURIComponent(d.slug)}">see it in 3d</a></div></div>`).join('');
+  document.querySelectorAll('.dc').forEach(c => c.querySelector('.d').onclick = () => c.classList.toggle('open'));
+  $('#anote').textContent = (AL.mode === 'drill' ? 'Drill: replay of 13 June 2022. ' : '') + `${AL.coverage.districts.length} district${AL.coverage.districts.length === 1 ? '' : 's'} covered so far · raw GloFAS · uncalibrated.`;
+}).catch(() => { $('#hbig').textContent = 'Could not load alerts'; });
+// warning times per district
+const COL = ['rgba(255,255,255,.35)', '#ffe08a', '#ffad33', '#38d0c8', '#5aa9ff'];
+const cls = d => d < 0 ? 0 : d <= 2 ? 1 : d <= 6 ? 2 : d <= 13 ? 3 : 4, txt = d => d < 0 ? 'unreliable' : d >= 14 ? '14+ days' : `${d} day${d === 1 ? '' : 's'}`;
+let ROWS = [];
+fetch('overview/forecast_skill.json').then(r => r.json()).then(FC => {
+  ROWS = Object.values(FC.districts).map(r => ({ name: r.name, v: r.B_qm && r.B_qm['S1>=0.2'] })).filter(r => r.v).sort((a, b) => b.v[0] - a.v[0] || a.name.localeCompare(b.name)); draw();
+}).catch(() => { $('#flist').textContent = 'Could not load.'; });
+const draw = () => { const q = $('#q').value.trim().toLowerCase();
+  $('#flist').innerHTML = ROWS.filter(r => !q || r.name.toLowerCase().includes(q)).map(r => { const d = r.v[0];
+    return `<div class="row"><div class="n">${esc(r.name)}<div class="bar"><i style="width:${Math.max(4, (Math.min(d, 14) + 1) / 15 * 100)}%;background:${COL[cls(d)]}"></i></div></div><div class="v">${txt(d)}</div></div>`; }).join('') || '<div class="muted" style="padding:12px 0">No district matches.</div>'; };
+$('#q').oninput = draw;
+</script>
+</body>
+</html>

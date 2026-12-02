@@ -1,0 +1,39 @@
+{
+ "tx": 1,
+ "ty": 3,
+ "px": [
+  3945,
+  1691
+ ],
+ "mpp": 10.0,
+ "bbox": [
+  91.208201,
+  26.133094,
+  91.603718,
+  26.591882
+ ],
+ "size": [
+  3945,
+  5073
+ ],
+ "classes": {
+  "1": "water",
+  "2": "sand/bare riverbed",
+  "3": "paddy",
+  "4": "other cropland",
+  "5": "tea garden",
+  "6": "orchard/plantation",
+  "7": "dense forest",
+  "8": "open forest/woodland",
+  "9": "shrub",
+  "10": "grass/meadow",
+  "11": "wetland/marsh",
+  "12": "built-up ground",
+  "13": "industrial ground",
+  "14": "park/green",
+  "15": "bare rock/quarry",
+  "16": "road surface",
+  "17": "rail ballast",
+  "18": "airport/apron"
+ }
+}

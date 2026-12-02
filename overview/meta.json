@@ -1,0 +1,65 @@
+{
+ "slug": "assam-overview",
+ "name": "Assam (overview)",
+ "bbox": [
+  89.671253,
+  24.105909,
+  96.050684,
+  28.00149
+ ],
+ "latc": 26.0526,
+ "res": 250.0,
+ "nx": 2552,
+ "ny": 1723,
+ "width_m": 638000.0,
+ "height_m": 430750.0,
+ "zmin": -0.5,
+ "zmax": 6984.5,
+ "sources": [
+  {
+   "name": "FABDEM v1.2 (bare-earth Copernicus GLO-30), Univ. Bristol",
+   "licence": "CC BY-NC-SA 4.0 (FABDEM); underlying Copernicus DEM (c) ESA/Airbus",
+   "attribution": "Hawker et al. 2022, FABDEM V1-2, University of Bristol; contains Copernicus DEM GLO-30 data"
+  },
+  {
+   "name": "ESA WorldCover 2021 v200 (10 m)",
+   "licence": "CC BY 4.0",
+   "attribution": "(c) ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium"
+  },
+  {
+   "name": "OpenStreetMap via Overpass API",
+   "licence": "ODbL 1.0",
+   "attribution": "(c) OpenStreetMap contributors"
+  },
+  {
+   "name": "geoBoundaries IND ADM2 gbOpen (LGD-derived, 2021 vintage) + OpenStreetMap outlines for Bajali and Tamulpur (35 Assam districts)",
+   "licence": "ODbL 1.0 (source: Pathways Data / lgdirectory.gov.in)",
+   "attribution": "geoBoundaries (wmgeolab), data (c) Pathways Data Pvt. Ltd. / LGD; Bajali + Tamulpur (c) OpenStreetMap contributors"
+  },
+  {
+   "name": "WorldPop 2020 constrained individual countries 100 m (India, BSGM)",
+   "licence": "CC BY 4.0",
+   "attribution": "WorldPop (www.worldpop.org), University of Southampton; constrained top-down 2020 India"
+  },
+  {
+   "name": "Sentinel-2 L2A dry-season median (Microsoft Planetary Computer)",
+   "licence": "Copernicus Sentinel data terms (free, open)",
+   "attribution": "Contains modified Copernicus Sentinel data 2024-2026"
+  }
+ ],
+ "counts": {
+  "roads": 7151,
+  "rail": 2426,
+  "waterways": 2727,
+  "dykes": 0,
+  "pois": 0,
+  "names": 288,
+  "districts": 35
+ },
+ "texture": null,
+ "notes": "lc = WorldCover nearest-sampled from COG overviews (no mode); dem = FABDEM average-resampled; mask = union of the 35 Assam districts (geoBoundaries + OSM Bajali/Tamulpur)",
+ "population": {
+  "basis": "MoHFW 2025 (Technical Group state projection, split by DES Assam on Census 2011 shares) distributed with WorldPop 2020 constrained 100 m; outside Assam: WorldPop 2020",
+  "assam_total": 36476220
+ }
+}

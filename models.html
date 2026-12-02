@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assam 3D · Models</title>
+<style>
+  :root { --bg: rgba(14, 20, 28, .9); --fg: #e8eef5; --mute: #8fa1b5; --acc: #4da3ff; --line: rgba(255,255,255,.1); }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0e1620; font: 13px/1.4 system-ui, -apple-system, sans-serif; color: var(--fg); }
+  #view { position: fixed; inset: 0; }
+  .panel { position: fixed; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; backdrop-filter: blur(10px); padding: 12px 14px; }
+  #top { top: 12px; left: 12px; right: 12px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  h1 { font-size: 16px; margin: 0 8px 0 0; } a { color: var(--acc); text-decoration: none; }
+  .tabs { display: flex; background: rgba(0,0,0,.3); border-radius: 9px; padding: 3px; }
+  .tabs button { border: 0; background: transparent; color: var(--mute); padding: 7px 16px; border-radius: 7px; font: inherit; font-weight: 600; cursor: pointer; }
+  .tabs button.on { background: #2a3b50; color: var(--fg); }
+  label { color: var(--mute); display: flex; align-items: center; gap: 6px; }
+  #note { margin-left: auto; color: var(--mute); font-size: 12px; max-width: 520px; }
+  .lab { position: fixed; transform: translate(-50%, 0); text-align: center; pointer-events: none; font-size: 12px; color: #fff; text-shadow: 0 1px 3px #000; white-space: nowrap; }
+  .lab b { display: block; font-size: 12px; } .lab span { color: #c3ccd6; font-size: 10.5px; }
+  @media (max-width: 760px) { #note { margin-left: 0; } }
+</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="top" class="panel">
+  <h1>Models</h1><a href="index.html">← Assam</a>
+  <div class="tabs"><button data-tab="vehicles" class="on">Vehicles</button><button data-tab="people">People</button></div>
+  <label><input type="checkbox" id="night"> Night (lights)</label>
+  <label><input type="checkbox" id="spin"> Turntable</label><button id="overview" style="background:#22303f;color:#e8eef5;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:5px 9px;cursor:pointer">Overview</button>
+  <div id="note"></div>
+</div>
+<div id="labels"></div>
+<script type="module" src="js/models.js?v=42"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assam 3D · District</title>
+<style>
+  :root { --bg: rgba(16, 22, 30, .86); --fg: #e8eef5; --mute: #9fb0c2; --acc: #4da3ff; --line: rgba(255,255,255,.12); }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #b9cfe0; font: 13px/1.4 system-ui, -apple-system, sans-serif; color: var(--fg); }
+  #view { position: fixed; inset: 0; }
+  .panel { position: fixed; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; backdrop-filter: blur(6px); }
+  #left { top: 12px; left: 12px; width: 250px; max-height: calc(100% - 24px); overflow: auto; }
+  #right { top: 12px; right: 12px; width: 280px; max-height: calc(100% - 24px); overflow: auto; }
+  #bottom { left: 50%; transform: translateX(-50%); bottom: 12px; display: flex; gap: 14px; align-items: center; white-space: nowrap; }
+  h1 { font-size: 16px; margin: 0 0 2px; } h2 { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin: 12px 0 6px; }
+  a { color: var(--acc); cursor: pointer; text-decoration: none; }
+  label { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+  .row { display: grid; grid-template-columns: 78px 1fr 38px; align-items: center; gap: 6px; margin: 4px 0; }
+  .row span:last-child { text-align: right; color: var(--mute); font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; }
+  button { background: #22303f; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; cursor: pointer; font: inherit; }
+  button.on, button#play { background: var(--acc); color: #04121f; border-color: var(--acc); }
+  .tools { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+  #stats { line-height: 1.7; } #stats span { color: var(--mute); }
+  .note { color: var(--mute); font-size: 11.5px; }
+  details summary { cursor: pointer; color: var(--mute); }
+  pre { font-size: 10.5px; background: rgba(0,0,0,.3); padding: 6px; border-radius: 6px; white-space: pre-wrap; }
+  select { background: #22303f; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 3px; }
+  @media (max-width: 700px) { #left, #right { width: calc(100% - 48px); position: static; margin: 8px; } body { overflow: auto; } }
+  .row { display: grid; grid-template-columns: 78px 1fr 38px; align-items: center; gap: 6px; margin: 4px 0; }
+  select { background: #22303f; color: #e8eef5; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; padding: 3px; max-width: 100%; }
+  .lg { margin-top: 6px; }
+  body.cine .panel:not(#bottom), body.cine #bottom { opacity: 0; pointer-events: none; transition: opacity .6s; }
+  body::before, body::after { content: ''; position: fixed; left: 0; right: 0; height: 0; background: #000; z-index: 5; transition: height .8s ease; pointer-events: none; }
+  body::before { top: 0; } body::after { bottom: 0; }
+  body.cine::before, body.cine::after { height: 9vh; }
+  #cineCap { position: fixed; left: 28px; bottom: calc(9vh + 18px); z-index: 6; font-size: 22px; font-weight: 600; letter-spacing: .02em; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.6); opacity: 0; transition: opacity .6s; pointer-events: none; }
+  body.cine #cineCap { opacity: 1; }
+  #cineCap::after { content: 'click or press any key to stop'; display: block; font-size: 11px; font-weight: 400; opacity: .7; }
+/* hand-off from the Assam map: its last frame stays up while the model loads, then fades into the live scene */
+#handoff { position: fixed; inset: 0; z-index: 100; display: none; background: #0e1620; transition: opacity 1.2s ease; }
+#handoff img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#handoff .cap { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); padding: 9px 16px; border-radius: 999px; white-space: nowrap;
+  background: rgba(14,22,32,.72); border: 1px solid rgba(255,255,255,.16); color: #eef5fa; font: 500 13px system-ui, sans-serif; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+#handoff .cap::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #7cc8ff; margin-right: 9px; vertical-align: 0; animation: hoP 1s ease-in-out infinite alternate; }
+@keyframes hoP { from { opacity: .25; } to { opacity: 1; } }
+#handoff.out { opacity: 0; pointer-events: none; }
+</style>
+<script src="js/hfauth.js"></script>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="handoff"><img alt=""><div class="cap">Opening 3D model</div></div>
+<script>(function () { if (!/[?&]cam=/.test(location.search)) return; let s = null; try { s = sessionStorage.getItem('ovSnap'); } catch (e) {}
+  if (!s) return; const h = document.getElementById('handoff'); h.querySelector('img').src = s; h.style.display = 'block'; })();</script>
+<div id="view"></div>
+
+<div id="left" class="panel">
+  <a href="index.html">← Assam</a>
+  <h1 id="title">District</h1>
+  <div class="note" id="status"></div>
+  <h2>Surface</h2>
+  <select id="surf"><option value="model">Modelled (3D materials)</option><option value="lc">Land cover (flat colours)</option><option value="sat">Satellite photo (Sentinel-2)</option></select>
+  <div class="row"><span>Height ×</span><input id="exag" type="range" min="1" max="5" step="0.5" value="1.5"><span id="exagV">1.5×</span></div>
+  <label><input type="checkbox" id="contours"> Contour lines (10 m)</label>
+  <label><input type="checkbox" id="shadows" checked> Sun shadows</label>
+  <h2>Light &amp; quality</h2>
+  <div id="lkBox"></div>
+  <h2>Water data (ILDAS)</h2>
+  <div id="ovBox"></div>
+  <h2>Flood alerts</h2>
+  <div id="alBox"></div>
+  <h2>Flood forecast lead (GloFAS)</h2>
+  <div id="fcBox"></div>
+  <h2>Traffic &amp; people</h2>
+  <div id="agBox" class="note">loading…</div>
+  <h2>Clouds (satellite)</h2>
+  <div id="clBox"></div>
+  <h2>Layers</h2>
+  <label><input type="checkbox" id="ly_water" checked> Water bodies</label>
+  <label><input type="checkbox" id="ly_bld" checked> Buildings</label>
+  <label><input type="checkbox" id="ly_trees" checked> Trees</label>
+  <label><input type="checkbox" id="ly_roads" checked> Roads</label>
+  <label><input type="checkbox" id="ly_rail" checked> Railway</label>
+  <label><input type="checkbox" id="ly_rivers" checked> Rivers &amp; streams</label>
+  <label><input type="checkbox" id="ly_dykes" checked> Embankments</label>
+  <label><input type="checkbox" id="ly_pois" checked> Hospitals, schools, offices</label>
+  <label><input type="checkbox" id="ly_labels" checked> Place names</label>
+  <label><input type="checkbox" id="ly_bound" checked> District boundary</label>
+  <label><input type="checkbox" id="crop"> Cut to district (hide outside)</label>
+  <h2>View</h2>
+  <input id="goto" list="gotoList" placeholder="Go to place…" style="width:100%;box-sizing:border-box;background:#22303f;color:#e8eef5;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:4px 6px">
+  <datalist id="gotoList"></datalist>
+  <div class="tools">
+    <button data-pov="top" title="Straight down">Top</button><button data-pov="oblique" title="45° bird's eye">Bird</button>
+    <button data-pov="low" title="Low angle, near horizon">Low</button><button id="walk" title="Ground level, WASD to walk, drag to look">Walk</button>
+  </div>
+  <div class="row"><span>Tilt °</span><input id="camTilt" type="range" min="1" max="85" step="1" value="45"><span id="camTiltV">45</span></div>
+  <div class="row"><span>Heading °</span><input id="camHead" type="range" min="0" max="359" step="1" value="0"><span id="camHeadV">N</span></div>
+  <div class="row"><span>Lens °</span><input id="camFov" type="range" min="15" max="100" step="1" value="45"><span id="camFovV">45</span></div>
+  <div class="tools">
+    <button data-face="0" title="Look north">N</button><button data-face="90" title="Look east">E</button>
+    <button data-face="180" title="Look south">S</button><button data-face="270" title="Look west">W</button>
+    <button id="orbit" title="Slowly circle around the target">Orbit</button><button id="flyover" title="Scripted cinematic tour: overview, towns, river, back. Any click or key stops it.">Flyover</button>
+  </div>
+  <div class="tools"><button id="zin">＋</button><button id="zout">－</button><button id="home">Reset</button><button id="saveView">Save view</button><button id="shareView">Copy link</button></div>
+  <div id="views" class="note"></div>
+  <div class="note">Mouse: drag pan · right-drag rotate/tilt · wheel zoom. Keys: W A S D move · Q E turn · R F tilt · Z X zoom · Esc leave walk.</div>
+  <h2>Click info</h2>
+  <div class="note" id="probe">Click the ground for height and land cover.</div>
+</div>
+
+<button id="floodToggle" class="panel" style="top:12px;right:12px;position:fixed;padding:7px 11px">Flood engine ▸</button>
+<div id="right" class="panel" hidden>
+  <a id="floodClose" style="float:right">✕</a>
+  <h1>Flood simulation</h1>
+  <div class="note">2D shallow-water engine running on your GPU over the bare-earth terrain. Inputs below are yours to set; no flood data is built in.</div>
+  <h2>Rain event (real IMD rain)</h2>
+  <div id="evBox"></div>
+  <h2>Water in</h2>
+  <div class="row"><span>Rain mm/h</span><input id="rain" type="range" min="0" max="150" step="1" value="0"><span id="rainV">0</span></div>
+  <div class="row"><span>River rise m</span><input id="rise" type="range" min="0" max="12" step="0.1" value="0"><span id="riseV">0.0</span></div>
+  <div class="row"><span>Soak mm/h</span><input id="loss" type="range" min="0" max="30" step="1" value="0"><span id="lossV">0</span></div>
+  <div class="tools">
+    <button class="tool" id="tool_inflow" title="Click the map to add a river inflow point">+ Inflow point</button>
+    <button class="tool" id="tool_breach" title="Click an embankment to cut a 6 m deep gap">Breach</button>
+    <button class="tool" id="tool_probe">Probe</button>
+  </div>
+  <div id="srcList" class="note"></div>
+  <h2>Run</h2>
+  <div class="tools"><button id="play">▶ Run</button><button id="reset">Reset water</button></div>
+  <div class="row"><span>Speed</span><input id="speed" type="range" min="1" max="40" step="1" value="4"><span id="speedV">4</span></div>
+  <h2>What is under water (&gt; 30 cm)</h2>
+  <div id="stats" class="note">Run the simulation to see impact.</div>
+  <h2>Your data</h2>
+  <input type="file" id="dataFile" accept=".json">
+  <div id="dataInfo" class="note"></div>
+  <details><summary>File format</summary>
+<pre>{
+ "rain_mm_h":    [[hour, mm/h], ...],
+ "river_rise_m": [[hour, metres], ...],
+ "inflows": [
+   {"name": "Brahmaputra upstream",
+    "lon": 91.55, "lat": 26.19,
+    "q_m3s": [[hour, m3/s], ...]}
+ ]
+}</pre>
+  Hours count from simulation start. Values between points are interpolated.</details>
+</div>
+
+<div id="cineCap"></div>
+<div id="bottom" class="panel"><span id="clock">sim time 0d 0h 00m</span></div>
+
+<script>
+  floodToggle.onclick = () => { right.hidden = false; floodToggle.hidden = true; };
+  floodClose.onclick = () => { right.hidden = true; floodToggle.hidden = false; };
+</script>
+<script type="module" src="js/app.js?v=157"></script>
+</body>
+</html>

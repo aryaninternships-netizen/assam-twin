@@ -1,0 +1,465 @@
+{
+ "title": "MoHFW population projections for Assam",
+ "source": {
+  "state": "Report of the Technical Group on Population Projections 2011-2036, National Commission on Population, Ministry of Health and Family Welfare (MoHFW), as reproduced in Statistical Handbook Assam 2025, Table 1.08 (as on 1 March)",
+  "district": "Statistical Handbook Assam 2025, Table 1.01 District-wise Projected Population, Directorate of Economics and Statistics, Government of Assam: the MoHFW state projection split by Census 2011 district shares",
+  "url": "https://des.assam.gov.in/document-details/statistical-hand-book"
+ },
+ "state": [
+  {
+   "year": 2011,
+   "persons": 31206000,
+   "male": 15939000,
+   "female": 15266000,
+   "rural": 26807000,
+   "urban": 4399000
+  },
+  {
+   "year": 2012,
+   "persons": 31598000,
+   "male": 16135000,
+   "female": 15464000,
+   "rural": 27105000,
+   "urban": 4493000
+  },
+  {
+   "year": 2013,
+   "persons": 31991000,
+   "male": 16330000,
+   "female": 15661000,
+   "rural": 27403000,
+   "urban": 4588000
+  },
+  {
+   "year": 2014,
+   "persons": 32383000,
+   "male": 16525000,
+   "female": 15858000,
+   "rural": 27699000,
+   "urban": 4684000
+  },
+  {
+   "year": 2015,
+   "persons": 32776000,
+   "male": 16720000,
+   "female": 16056000,
+   "rural": 27995000,
+   "urban": 4781000
+  },
+  {
+   "year": 2016,
+   "persons": 33168000,
+   "male": 16915000,
+   "female": 16253000,
+   "rural": 28289000,
+   "urban": 4879000
+  },
+  {
+   "year": 2017,
+   "persons": 33543000,
+   "male": 17100000,
+   "female": 16443000,
+   "rural": 28568000,
+   "urban": 4975000
+  },
+  {
+   "year": 2018,
+   "persons": 33918000,
+   "male": 17286000,
+   "female": 16632000,
+   "rural": 28846000,
+   "urban": 5072000
+  },
+  {
+   "year": 2019,
+   "persons": 34293000,
+   "male": 17472000,
+   "female": 16822000,
+   "rural": 29124000,
+   "urban": 5169000
+  },
+  {
+   "year": 2020,
+   "persons": 34668000,
+   "male": 17657000,
+   "female": 17011000,
+   "rural": 29400000,
+   "urban": 5268000
+  },
+  {
+   "year": 2021,
+   "persons": 35043000,
+   "male": 17843000,
+   "female": 17200000,
+   "rural": 29675000,
+   "urban": 5368000
+  },
+  {
+   "year": 2022,
+   "persons": 35378000,
+   "male": 18006000,
+   "female": 17371000,
+   "rural": 29916000,
+   "urban": 5462000
+  },
+  {
+   "year": 2023,
+   "persons": 35713000,
+   "male": 18170000,
+   "female": 17543000,
+   "rural": 30156000,
+   "urban": 5557000
+  },
+  {
+   "year": 2024,
+   "persons": 36047000,
+   "male": 18334000,
+   "female": 17714000,
+   "rural": 30394000,
+   "urban": 5653000
+  },
+  {
+   "year": 2025,
+   "persons": 36382000,
+   "male": 18497000,
+   "female": 17885000,
+   "rural": 30632000,
+   "urban": 5750000
+  },
+  {
+   "year": 2026,
+   "persons": 36717000,
+   "male": 18661000,
+   "female": 18056000,
+   "rural": 30869000,
+   "urban": 5848000
+  },
+  {
+   "year": 2027,
+   "persons": 37012000,
+   "male": 18803000,
+   "female": 18209000,
+   "rural": 31072000,
+   "urban": 5940000
+  },
+  {
+   "year": 2028,
+   "persons": 37308000,
+   "male": 18945000,
+   "female": 18363000,
+   "rural": 31275000,
+   "urban": 6033000
+  },
+  {
+   "year": 2029,
+   "persons": 37604000,
+   "male": 19088000,
+   "female": 18517000,
+   "rural": 31477000,
+   "urban": 6127000
+  },
+  {
+   "year": 2030,
+   "persons": 37900000,
+   "male": 19230000,
+   "female": 18671000,
+   "rural": 31678000,
+   "urban": 6222000
+  },
+  {
+   "year": 2031,
+   "persons": 38196000,
+   "male": 19372000,
+   "female": 18824000,
+   "rural": 31878000,
+   "urban": 6318000
+  },
+  {
+   "year": 2032,
+   "persons": 38437000,
+   "male": 19485000,
+   "female": 18952000,
+   "rural": 32032000,
+   "urban": 6405000
+  },
+  {
+   "year": 2033,
+   "persons": 38677000,
+   "male": 19597000,
+   "female": 19080000,
+   "rural": 32184000,
+   "urban": 6493000
+  },
+  {
+   "year": 2034,
+   "persons": 38918000,
+   "male": 19710000,
+   "female": 19208000,
+   "rural": 32336000,
+   "urban": 6582000
+  },
+  {
+   "year": 2035,
+   "persons": 39158000,
+   "male": 19823000,
+   "female": 19336000,
+   "rural": 32486000,
+   "urban": 6672000
+  },
+  {
+   "year": 2036,
+   "persons": 39399000,
+   "male": 19935000,
+   "female": 19464000,
+   "rural": 32637000,
+   "urban": 6762000
+  }
+ ],
+ "districts": [
+  {
+   "district": "Kokrajhar",
+   "census2011": 887142,
+   "proj2024": 1024813,
+   "proj2025": 1034344,
+   "proj2026": 1043860
+  },
+  {
+   "district": "Dhubri",
+   "census2011": 1560589,
+   "proj2024": 1802769,
+   "proj2025": 1819535,
+   "proj2026": 1836274
+  },
+  {
+   "district": "Goalpara",
+   "census2011": 1008183,
+   "proj2024": 1164638,
+   "proj2025": 1175469,
+   "proj2026": 1186283
+  },
+  {
+   "district": "Barpeta",
+   "census2011": 1439806,
+   "proj2024": 1663242,
+   "proj2025": 1678710,
+   "proj2026": 1694155
+  },
+  {
+   "district": "Morigaon",
+   "census2011": 957423,
+   "proj2024": 1106001,
+   "proj2025": 1116286,
+   "proj2026": 1126556
+  },
+  {
+   "district": "Nagaon",
+   "census2011": 1774798,
+   "proj2024": 2050220,
+   "proj2025": 2069287,
+   "proj2026": 2088324
+  },
+  {
+   "district": "Sonitpur",
+   "census2011": 1533660,
+   "proj2024": 1771661,
+   "proj2025": 1788137,
+   "proj2026": 1804588
+  },
+  {
+   "district": "Lakhimpur",
+   "census2011": 1042137,
+   "proj2024": 1203861,
+   "proj2025": 1215057,
+   "proj2026": 1226235
+  },
+  {
+   "district": "Dhemaji",
+   "census2011": 686133,
+   "proj2024": 792611,
+   "proj2025": 799982,
+   "proj2026": 807342
+  },
+  {
+   "district": "Tinsukia",
+   "census2011": 1327929,
+   "proj2024": 1534004,
+   "proj2025": 1548270,
+   "proj2026": 1562514
+  },
+  {
+   "district": "Dibrugarh",
+   "census2011": 1326335,
+   "proj2024": 1532162,
+   "proj2025": 1546411,
+   "proj2026": 1560638
+  },
+  {
+   "district": "Sivasagar",
+   "census2011": 664823,
+   "proj2024": 767994,
+   "proj2025": 775136,
+   "proj2026": 782267
+  },
+  {
+   "district": "Jorhat",
+   "census2011": 924952,
+   "proj2024": 1068491,
+   "proj2025": 1078428,
+   "proj2026": 1088349
+  },
+  {
+   "district": "Golaghat",
+   "census2011": 1066888,
+   "proj2024": 1232453,
+   "proj2025": 1243915,
+   "proj2026": 1255359
+  },
+  {
+   "district": "Karbi Anglong",
+   "census2011": 643140,
+   "proj2024": 742946,
+   "proj2025": 749855,
+   "proj2026": 756754
+  },
+  {
+   "district": "Dima Hasao",
+   "census2011": 214102,
+   "proj2024": 247327,
+   "proj2025": 249628,
+   "proj2026": 251924
+  },
+  {
+   "district": "Cachar",
+   "census2011": 1736617,
+   "proj2024": 2006114,
+   "proj2025": 2024771,
+   "proj2026": 2043399
+  },
+  {
+   "district": "Sribhumi",
+   "census2011": 1228686,
+   "proj2024": 1419360,
+   "proj2025": 1432560,
+   "proj2026": 1445739
+  },
+  {
+   "district": "Hailakandi",
+   "census2011": 659296,
+   "proj2024": 761609,
+   "proj2025": 768692,
+   "proj2026": 775764
+  },
+  {
+   "district": "Bongaigaon",
+   "census2011": 738804,
+   "proj2024": 853455,
+   "proj2025": 861392,
+   "proj2026": 869317
+  },
+  {
+   "district": "Chirang",
+   "census2011": 482162,
+   "proj2024": 556986,
+   "proj2025": 562166,
+   "proj2026": 567338
+  },
+  {
+   "district": "Kamrup",
+   "census2011": 1517542,
+   "proj2024": 1753042,
+   "proj2025": 1769345,
+   "proj2026": 1785623
+  },
+  {
+   "district": "Kamrup Metro",
+   "census2011": 1253938,
+   "proj2024": 1448530,
+   "proj2025": 1462002,
+   "proj2026": 1475452
+  },
+  {
+   "district": "Nalbari",
+   "census2011": 771639,
+   "proj2024": 891386,
+   "proj2025": 899676,
+   "proj2026": 907953
+  },
+  {
+   "district": "Baksa",
+   "census2011": 624173,
+   "proj2024": 721035,
+   "proj2025": 727741,
+   "proj2026": 734436
+  },
+  {
+   "district": "Darrang",
+   "census2011": 928500,
+   "proj2024": 1072589,
+   "proj2025": 1082564,
+   "proj2026": 1092524
+  },
+  {
+   "district": "Udalguri",
+   "census2011": 831668,
+   "proj2024": 960730,
+   "proj2025": 969665,
+   "proj2026": 978586
+  },
+  {
+   "district": "Biswanath",
+   "census2011": 390450,
+   "proj2024": 451042,
+   "proj2025": 455237,
+   "proj2026": 459425
+  },
+  {
+   "district": "Charaideo",
+   "census2011": 486227,
+   "proj2024": 561682,
+   "proj2025": 566906,
+   "proj2026": 572121
+  },
+  {
+   "district": "Hojai",
+   "census2011": 1048970,
+   "proj2024": 1211754,
+   "proj2025": 1223024,
+   "proj2026": 1234276
+  },
+  {
+   "district": "Majuli",
+   "census2011": 167304,
+   "proj2024": 193267,
+   "proj2025": 195064,
+   "proj2026": 196859
+  },
+  {
+   "district": "South Salmara",
+   "census2011": 388669,
+   "proj2024": 448985,
+   "proj2025": 453160,
+   "proj2026": 457329
+  },
+  {
+   "district": "West K.Anglong",
+   "census2011": 313173,
+   "proj2024": 361773,
+   "proj2025": 365137,
+   "proj2026": 368496
+  },
+  {
+   "district": "Bajali",
+   "census2011": 253816,
+   "proj2024": 293204,
+   "proj2025": 295931,
+   "proj2026": 298654
+  },
+  {
+   "district": "Tamulpur",
+   "census2011": 325902,
+   "proj2024": 376477,
+   "proj2025": 379978,
+   "proj2026": 383474
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assam 3D</title>
+<style>
+  :root { --bg: rgba(14, 20, 28, .90); --card: rgba(255,255,255,.04); --fg: #e8eef5; --mute: #8fa1b5; --dim: #5f7186; --acc: #4da3ff; --gold: #ffd43b;
+          --line: rgba(255,255,255,.09); --good: #63e6be; --water: #4dabf7; --forest: #69db7c; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0e1620; font: 13px/1.4 system-ui, -apple-system, sans-serif; color: var(--fg); }
+  #view { position: fixed; inset: 0; }
+  .panel { position: fixed; z-index: 10; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; backdrop-filter: blur(10px); box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+  #left { top: 12px; left: 12px; width: 340px; max-height: calc(100% - 24px); overflow: auto; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; }
+  .hd { display: flex; align-items: center; gap: 10px; }
+  .logo { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #2b8a3e, #1971c2); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  h1 { font-size: 17px; margin: 0; letter-spacing: -.01em; } .sub { color: var(--mute); font-size: 11.5px; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; }
+  .kpi .l { color: var(--mute); font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; }
+  .kpi .v { font-size: 20px; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .kpi .s { color: var(--dim); font-size: 10.5px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .card > .t { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .ctl { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 8px; margin: 6px 0; color: var(--mute); }
+  .seg { display: flex; background: rgba(0,0,0,.25); border-radius: 8px; padding: 2px; }
+  .seg button { flex: 1; border: 0; background: transparent; color: var(--mute); padding: 5px 6px; border-radius: 6px; font: inherit; font-size: 12px; cursor: pointer; }
+  .seg button.on { background: #2a3b50; color: var(--fg); }
+  input[type=range] { width: 100%; accent-color: var(--acc); }
+  select, input[type=search] { background: rgba(0,0,0,.25); color: var(--fg); border: 1px solid var(--line); border-radius: 7px; padding: 5px 7px; font: inherit; font-size: 12px; max-width: 100%; box-sizing: border-box; }
+  input[type=search] { width: 100%; }
+  .tools { display: grid; grid-template-columns: 1fr 120px; gap: 6px; margin-bottom: 6px; }
+  #list { display: flex; flex-direction: column; }
+  .dr { display: grid; grid-template-columns: 1fr 70px; gap: 2px 8px; padding: 6px 6px; border-radius: 7px; cursor: pointer; align-items: center; }
+  .dr:hover, .dr.on { background: rgba(77,163,255,.12); }
+  .dr .n { font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dr .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--fg); }
+  .dr .b { grid-column: 1 / 3; height: 4px; border-radius: 2px; background: rgba(255,255,255,.06); overflow: hidden; }
+  .dr .b i { display: block; height: 100%; border-radius: 2px; background: var(--acc); }
+  .src { color: var(--dim); font-size: 10.5px; }
+  #info { right: 12px; bottom: 12px; width: 300px; padding: 14px; }
+  #info:empty { display: none; }
+  #info .x { position: absolute; top: 8px; right: 10px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: var(--fg); font-size: 20px; line-height: 30px; cursor: pointer; }
+  #info details.more { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+  #info details.more > summary { cursor: pointer; color: var(--acc); font-size: 13px; font-weight: 600; list-style: none; }
+  #info details.more > summary::-webkit-details-marker { display: none; }
+  #info details.more > summary::after { content: ' ▾'; } #info details.more[open] > summary::after { content: ' ▴'; }
+  #info h3 { margin: 0; font-size: 16px; } #info .sub { margin-bottom: 10px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+  .grid .l { color: var(--mute); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; } .grid .v { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .mix { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 10px 0 4px; background: rgba(255,255,255,.06); }
+  .mix i { display: block; height: 100%; }
+  .leg { display: flex; gap: 10px; color: var(--mute); font-size: 10.5px; } .leg b { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .back { display: block; margin-top: 8px; text-align: center; color: var(--mute); text-decoration: none; font-size: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 6px; } .back:hover { color: var(--fg); }
+  .open { display: block; margin-top: 12px; text-align: center; background: var(--acc); color: #06121f; font-weight: 650; border-radius: 8px; padding: 8px; text-decoration: none; }
+  .lg { margin-top: 6px; } .row { display: grid; grid-template-columns: 70px 1fr 38px; align-items: center; gap: 6px; margin: 4px 0; color: var(--mute); }
+  #ovBox select { width: 100%; } #ovBox { min-width: 0; } #ovBox > * { max-width: 100%; }
+  @media (max-width: 760px) { #left { width: calc(100% - 24px); max-height: 46%; }
+    #info { left: 0; right: 0; bottom: 0; width: auto; max-height: 45%; overflow: auto; border-radius: 18px 18px 0 0; padding: 14px 16px calc(env(safe-area-inset-bottom) + 14px); } }
+  /* alert mode (?alert=<district>): phone-first, map on top, alert cards in a bottom sheet */
+  body.alertmode #left, body.alertmode #info, body.alertmode #hover { display: none !important; }
+  #alSheet { display: none; }
+  body.alertmode #alSheet { display: block; position: fixed; left: 0; right: 0; bottom: 0; max-height: 46%; overflow: auto; z-index: 12;
+    background: var(--bg); border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; padding: 12px 14px 18px; box-sizing: border-box; backdrop-filter: blur(10px); }
+  body.alertmode #alSheet .card { background: transparent; border: 0; padding: 0; }
+  /* entering a district's 3D model: panels and labels step aside while the camera flies in */
+  body.entering .panel, body.entering .op, body.entering .al-lab, body.entering #alSheet { opacity: 0 !important; pointer-events: none; transition: opacity .45s ease; }
+  body.alertmode #alSheet::before { content: ''; display: block; width: 40px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.25); margin: 0 auto 10px; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="js/hfauth.js"></script>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="left" class="panel">
+  <div class="hd"><div class="logo">A3</div><div><h1>Assam 3D</h1><div class="sub" id="status">loading…</div></div></div>
+  <div class="kpis">
+    <div class="kpi"><div class="l">Area</div><div class="v" id="kArea">–</div><div class="s">km², 35 districts</div></div>
+    <div class="kpi"><div class="l">Population*</div><div class="v" id="kPop">–</div><div class="s">MoHFW 2025 projection</div></div>
+    <div class="kpi"><div class="l">Buildings</div><div class="v" id="kBld">–</div><div class="s">OSM + Microsoft + Google</div></div>
+    <div class="kpi"><div class="l">3D models</div><div class="v" id="kMod">–</div><div class="s">30 m terrain, 10 m surface</div></div>
+  </div>
+  <div class="card">
+    <div class="t">Map</div>
+    <div class="ctl"><span>Height</span><div style="display:grid;grid-template-columns:1fr 34px;gap:6px;align-items:center"><input id="exag" type="range" min="1" max="10" step="0.5" value="3"><span id="exagV">3×</span></div></div>
+    <div class="ctl"><span>Surface</span><div class="seg" id="surfSeg"><button data-v="mod" class="on">Modelled</button><button data-v="sat">Satellite</button></div></div>
+    <select id="surf" hidden><option value="mod">Modelled</option><option value="sat">Satellite</option></select>
+    <div class="ctl" style="margin-bottom:2px"><span>Overlay</span><span></span></div>
+    <div id="ovBox"></div>
+  </div>
+  <div class="card">
+    <div class="t"><span>Districts</span><span id="cnt"></span></div>
+    <div class="tools"><input id="q" type="search" placeholder="Search district">
+      <select id="sort"><option value="pop">Population</option><option value="gap">WorldPop vs MoHFW</option><option value="rnorm">Rainfall (IMD, average year)</option><option value="rheavy">Heavy-rain days (IMD, latest year)</option><option value="ffm">Flood extent (ILDAS)</option><option value="rain">Rainfall (ILDAS)</option><option value="bld">Buildings</option><option value="area">Area</option><option value="dens">Density</option><option value="water">Water %</option><option value="forest">Forest %</option><option value="name">Name</option></select></div>
+    <div id="list"></div>
+  </div>
+  <div class="card" id="clCard" data-fold="closed">
+    <div class="t"><span>Clouds (satellite)</span></div>
+    <div id="clBox"></div>
+  </div>
+  <div class="card" id="alCard"></div>
+  <div class="card" id="fcCard"></div>
+  <div class="card" id="rnCard" data-fold="open">
+    <div class="t"><span>IMD rainfall</span><span class="sub" style="text-transform:none;letter-spacing:0">daily, 0.25° grid</span></div>
+    <div id="rnSum" class="sub" style="font-size:12px;color:var(--fg)"></div>
+    <div class="sub" style="margin-top:6px;font-size:10.5px;color:var(--dim)">India Meteorological Department gridded daily rainfall, 0.25° (about 25 km), Pai et al. 2014 (MAUSAM 65). Cells are about 700 km², so small districts rest on 1-3 cells (†). For a single day, use "IMD daily rain" in the overlay.</div>
+  </div>
+  <div class="card" id="ilCard" data-fold="open">
+    <div class="t"><span>ILDAS by district</span><span class="sub" style="text-transform:none;letter-spacing:0">2010-2022, area-weighted</span></div>
+    <div id="ilSum" class="sub" style="font-size:12px;color:var(--fg)"></div>
+    <div class="sub" style="margin-top:6px;font-size:10.5px;color:var(--dim)">Water Cycle Atlas of India (ILDAS), IIT Delhi HydroSense Lab, 0.1° cells (about 11 km), weighted by the share of each cell inside the district. † fewer than 12 cells: indicative only. Model output, not observed flooding.</div>
+  </div>
+  <div class="card" id="mohfwCard" data-fold="closed">
+    <div class="t"><span>MoHFW population*</span><a id="mohfwCsv" href="overview/mohfw_assam_population.csv" download style="color:var(--acc);text-decoration:none;text-transform:none;letter-spacing:0">CSV</a></div>
+    <div class="kpis" style="grid-template-columns:repeat(3,1fr);gap:6px">
+      <div class="kpi" style="padding:7px"><div class="l">2011</div><div class="v" style="font-size:16px" id="m11">–</div><div class="s">Census count</div></div>
+      <div class="kpi" style="padding:7px"><div class="l">2025*</div><div class="v" style="font-size:16px" id="m25">–</div><div class="s">projection</div></div>
+      <div class="kpi" style="padding:7px"><div class="l">2036*</div><div class="v" style="font-size:16px" id="m36">–</div><div class="s">projection</div></div>
+    </div>
+    <svg id="mohfwChart" viewBox="0 0 300 110" style="width:100%;height:auto;margin-top:6px"></svg>
+    <div class="sub" style="margin-top:4px;font-size:10.5px;color:var(--dim)">Source: Ministry of Health and Family Welfare (MoHFW), National Commission on Population, Report of the Technical Group on Population Projections 2011-2036; district split by DES Assam, Statistical Handbook Assam 2025 (tables 1.01, 1.08).</div>
+  </div>
+  <div class="card" id="popCard" data-fold="closed">
+    <div class="t"><span>Population check</span><span class="sub" style="text-transform:none;letter-spacing:0">WorldPop vs MoHFW 2025</span></div>
+    <div id="popSum" class="sub" style="font-size:12px;color:var(--fg)"></div>
+    <svg id="popChart" viewBox="0 0 300 170" style="width:100%;height:auto;margin-top:6px"></svg>
+    <div class="leg" style="margin-top:2px"><span><b style="background:var(--water)"></b>River district (water ≥ 8%)</span><span><b style="background:#adb5bd"></b>Other</span></div>
+    <div class="sub" style="margin-top:6px;font-size:10.5px;color:var(--dim)">MoHFW = Technical Group state projection (National Commission on Population, MoHFW), split into districts by DES Assam (Statistical Handbook 2025) using Census 2011 shares. Gap = difference in each district's share of Assam. Districts carved after 2011 are grouped with their parent, because the boundary files split them differently.</div>
+  </div>
+  <div class="src" style="color:#ffd43b;opacity:.85">* Projection, not a count. MoHFW projects Assam's total from Census 2011; districts keep their 2011 share, so faster-growing districts are not reflected.</div>
+  <div class="src">Terrain FABDEM / Copernicus GLO-30 · ESA WorldCover · Sentinel-2 · OpenStreetMap contributors · Microsoft and Google building footprints · WorldPop · MoHFW Technical Group projections 2011-2036 (via DES Assam Statistical Handbook 2025)* · geoBoundaries</div>
+</div>
+<div id="hover" hidden></div>
+<div id="info" class="panel"></div>
+<div id="alSheet"></div>
+<script type="module" src="js/overview.js?v=89"></script>
+</body>
+</html>

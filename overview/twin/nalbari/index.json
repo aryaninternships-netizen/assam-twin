@@ -1,0 +1,237 @@
+{
+ "slug": "nalbari",
+ "year": "2022",
+ "source": "Sentinel-1 RTC (Microsoft Planetary Computer), water by VV Otsu threshold; depth: FwDET on FABDEM 30 m; people: MoHFW 2025 grid; buildings: footprint centres; river class: GloFAS v4 vs each cell's own 2/5/10-year level",
+ "encoding": "u8: 0 no data, 1 dry, 2 permanent water, 3..255 flood, depth m = (v-3)*0.05",
+ "nx": 1315,
+ "ny": 1691,
+ "classes": [
+  "below its 2-year level",
+  "2-year",
+  "5-year",
+  "10-year"
+ ],
+ "dates": [
+  {
+   "date": "2022-06-04",
+   "orbit": "ascending",
+   "seen_frac": 0.998,
+   "flood_km2": 30.1,
+   "deep_km2": 2.1,
+   "depth_p90": 0.55,
+   "people": 5012,
+   "buildings": 5,
+   "rivers": [
+    [
+     "Pagladia",
+     0
+    ]
+   ],
+   "max_class": 0
+  },
+  {
+   "date": "2022-06-06",
+   "orbit": "descending",
+   "seen_frac": 0.953,
+   "flood_km2": 42.4,
+   "deep_km2": 2.2,
+   "depth_p90": 0.38,
+   "people": 5965,
+   "buildings": 6,
+   "rivers": [
+    [
+     "Pagladia",
+     0
+    ]
+   ],
+   "max_class": 0
+  },
+  {
+   "date": "2022-06-11",
+   "orbit": "descending",
+   "seen_frac": 0.998,
+   "flood_km2": 37.4,
+   "deep_km2": 1.4,
+   "depth_p90": 0.24,
+   "people": 4045,
+   "buildings": 1,
+   "rivers": [
+    [
+     "Pagladia",
+     0
+    ]
+   ],
+   "max_class": 0
+  },
+  {
+   "date": "2022-06-16",
+   "orbit": "ascending",
+   "seen_frac": 0.998,
+   "flood_km2": 188.2,
+   "deep_km2": 1.7,
+   "depth_p90": 0.12,
+   "people": 4716,
+   "buildings": 1,
+   "rivers": [
+    [
+     "Pagladia",
+     2
+    ]
+   ],
+   "max_class": 2
+  },
+  {
+   "date": "2022-06-18",
+   "orbit": "descending",
+   "seen_frac": 0.95,
+   "flood_km2": 212.6,
+   "deep_km2": 6.8,
+   "depth_p90": 0.18,
+   "people": 16118,
+   "buildings": 63,
+   "rivers": [
+    [
+     "Pagladia",
+     1
+    ]
+   ],
+   "max_class": 1
+  },
+  {
+   "date": "2022-06-23",
+   "orbit": "descending",
+   "seen_frac": 0.998,
+   "flood_km2": 91.5,
+   "deep_km2": 2.1,
+   "depth_p90": 0.1,
+   "people": 5314,
+   "buildings": 1,
+   "rivers": [
+    [
+     "Pagladia",
+     0
+    ]
+   ],
+   "max_class": 0
+  },
+  {
+   "date": "2022-06-28",
+   "orbit": "ascending",
+   "seen_frac": 0.998,
+   "flood_km2": 83.4,
+   "deep_km2": 1.6,
+   "depth_p90": 0.11,
+   "people": 5620,
+   "buildings": 5,
+   "rivers": [
+    [
+     "Pagladia",
+     0
+    ]
+   ],
+   "max_class": 0
+  },
+  {
+   "date": "2022-06-30",
+   "orbit": "descending",
+   "seen_frac": 0.952,
+   "flood_km2": 97.4,
+   "deep_km2": 6.4,
+   "depth_p90": 0.46,
+   "people": 14572,
+   "buildings": 43,
+   "rivers": [
+    [
+     "Pagladia",
+     0
+    ]
+   ],
+   "max_class": 0
+  },
+  {
+   "date": "2022-07-05",
+   "orbit": "descending",
+   "seen_frac": 0.998,
+   "flood_km2": 19.7,
+   "deep_km2": 0.1,
+   "depth_p90": 0.05,
+   "people": 375,
+   "buildings": 0,
+   "rivers": [
+    [
+     "Pagladia",
+     0
+    ]
+   ],
+   "max_class": 0
+  },
+  {
+   "date": "2022-07-12",
+   "orbit": "descending",
+   "seen_frac": 0.952,
+   "flood_km2": 48.5,
+   "deep_km2": 2.7,
+   "depth_p90": 0.41,
+   "people": 7399,
+   "buildings": 37,
+   "rivers": [
+    [
+     "Pagladia",
+     0
+    ]
+   ],
+   "max_class": 0
+  },
+  {
+   "date": "2022-07-17",
+   "orbit": "descending",
+   "seen_frac": 0.998,
+   "flood_km2": 9.8,
+   "deep_km2": 0.0,
+   "depth_p90": 0.05,
+   "people": 138,
+   "buildings": 0,
+   "rivers": [
+    [
+     "Pagladia",
+     0
+    ]
+   ],
+   "max_class": 0
+  },
+  {
+   "date": "2022-07-22",
+   "orbit": "ascending",
+   "seen_frac": 0.998,
+   "flood_km2": 49.9,
+   "deep_km2": 1.1,
+   "depth_p90": 0.09,
+   "people": 2795,
+   "buildings": 1,
+   "rivers": [
+    [
+     "Pagladia",
+     0
+    ]
+   ],
+   "max_class": 0
+  },
+  {
+   "date": "2022-07-24",
+   "orbit": "descending",
+   "seen_frac": 0.951,
+   "flood_km2": 53.9,
+   "deep_km2": 2.6,
+   "depth_p90": 0.38,
+   "people": 8010,
+   "buildings": 64,
+   "rivers": [
+    [
+     "Pagladia",
+     0
+    ]
+   ],
+   "max_class": 0
+  }
+ ]
+}

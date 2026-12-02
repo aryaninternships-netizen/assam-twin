@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Sheet</title>
+<!-- contact sheet for model checks: ?ids=alto,swift&views=front,side,rear,nose,tail,top&night -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #9fb6cc; font: 11px system-ui, sans-serif; }
+  #lab { position: fixed; inset: 0; pointer-events: none; }
+  #lab div { position: absolute; color: #111; background: rgba(255,255,255,.7); padding: 1px 4px; border-radius: 3px; }
+</style>
+<script type="importmap">{ "imports": {
+"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="lab"></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const QS = new URLSearchParams(location.search), t = Date.now();
+const { agentMaterial, attachFX } = await import('./js/agents.js?t=' + t);
+const { MODELS } = await import('./js/vehicles.js?t=' + t);
+const ids = (QS.get('ids') || 'alto,wagonr,swift,dzire,dzire_taxi,bolero,scorpio,innova,creta').split(',');
+const views = (QS.get('views') || 'front,side,rear').split(','), night = QS.has('night');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setScissorTest(true);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(night ? 0x0b1018 : 0x9fb6cc);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.add(new THREE.HemisphereLight(0xdfeaff, 0x55503f, night ? 0.05 : 0.6));
+const sun = new THREE.DirectionalLight(0xfff1dc, night ? 0.05 : 2.4); sun.position.set(-20, 30, 18); scene.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 40), new THREE.MeshStandardMaterial({ color: 0x34373c, roughness: 0.9 })); ground.rotation.x = -Math.PI / 2; scene.add(ground);
+const U = { uNight: { value: night ? 1 : 0 }, uTime: { value: 0 } }, mat = agentMaterial(U, false), cars = [];
+ids.forEach((id, i) => { const md = MODELS.find(m => m.id === id); if (!md) return;
+  const m = new THREE.InstancedMesh(md.build(), mat, 1); m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(3), 3);
+  m.setColorAt(0, new THREE.Color(+(QS.get('col') || md.cols[0]))); m.setMatrixAt(0, new THREE.Matrix4()); m.position.x = i * 20; scene.add(m);
+  if (night) attachFX(m, U, 1.0, { len: md.L, reach: 20 }); cars.push({ m, md }); });
+const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 200), DIR = { front: [0.8, 0.6], nose: [1, 0.02], rear: [-0.8, 0.6], tail: [-1, 0.02], side: [0.02, 1], top: [0.5, 0.55] };
+const lab = document.getElementById('lab');
+function draw() {
+  const W = innerWidth, H = innerHeight, cw = W / views.length, ch = H / cars.length; lab.innerHTML = ''; renderer.setSize(W, H);
+  cars.forEach(({ m, md }, r) => views.forEach((v, c) => {
+    const x = c * cw, y = H - (r + 1) * ch; renderer.setViewport(x, y, cw, ch); renderer.setScissor(x, y, cw, ch);
+    cam.aspect = cw / ch; const [a, b] = DIR[v] || DIR.front, tv = Math.tan(cam.fov * Math.PI / 360), th = tv * cam.aspect;
+    const span = v === 'side' ? md.L : v === 'nose' || v === 'tail' ? md.W : md.L * 0.8 + md.W * 0.6;
+    const dist = Math.max(span * 0.56 / th, md.H * 0.62 / tv) + md.L * 0.3 * (v === 'nose' || v === 'tail' ? 1 : 0.4);
+    cam.position.set(m.position.x + a * dist, md.H * 0.5 + (v === 'top' ? dist * 0.7 : dist * 0.08), b * dist); cam.lookAt(m.position.x, md.H * 0.45, 0); cam.updateProjectionMatrix();
+    renderer.render(scene, cam);
+    if (c === 0) lab.insertAdjacentHTML('beforeend', `<div style="left:${x + 4}px;top:${r * ch + 4}px">${md.id}</div>`); }));
+}
+draw(); setInterval(draw, 700);
+window.__ready = true;
+</script>
+</body>
+</html>
